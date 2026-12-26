@@ -8,7 +8,7 @@ const { style }: { style?: string } = $props();
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	viewBox="0 0 940 230.13"
 	{style}
-	fill="#1d2088"
+	fill="light-dark(#1d2088, var(--theme-light-color))"
 >
 	<defs>
 		<linearGradient
@@ -20,12 +20,12 @@ const { style }: { style?: string } = $props();
 			gradientTransform="translate(2.13 -0.69) rotate(0.14)"
 			gradientUnits="userSpaceOnUse"
 		>
-			<stop offset="0" stop-color="#71a9d5" />
-			<stop offset="0.06" stop-color="#68a5d3" />
-			<stop offset="0.17" stop-color="#4e9bce" />
-			<stop offset="0.3" stop-color="#258bc5" />
-			<stop offset="0.34" stop-color="#1785c2" />
-			<stop offset="1" stop-color="#1d2088" />
+			<stop offset="0" stop-color="light-dark(#71a9d5, #c2ebff)" />
+			<stop offset="0.06" stop-color="light-dark(#68a5d3, #b7e7ff)" />
+			<stop offset="0.17" stop-color="light-dark(#4e9bce, #98dcff)" />
+			<stop offset="0.3" stop-color="light-dark(#258bc5, #72ceff)" />
+			<stop offset="0.34" stop-color="light-dark(#1785c2, #65c9ff)" />
+			<stop offset="1" stop-color="light-dark(#1d2088, #628cf0)" />
 		</linearGradient>
 	</defs>
 	<g transform="translate(-30 -384.94)">
@@ -85,3 +85,17 @@ const { style }: { style?: string } = $props();
 		/>
 	</g>
 </svg>
+
+<style>
+svg {
+	color-scheme: light dark;
+}
+
+:global(html[data-theme='light']) svg {
+	color-scheme: light;
+}
+
+:global(html[data-theme='dark']) svg {
+	color-scheme: dark;
+}
+</style>
