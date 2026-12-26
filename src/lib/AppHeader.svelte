@@ -92,7 +92,7 @@ nav {
 				height: 100%;
 				align-items: center;
 				padding: 0 1em;
-				color: var(--theme-color);
+				color: var(--header-control-color, var(--theme-color));
 				font-weight: bold;
 				font-size: 16px;
 				text-transform: uppercase;
@@ -100,7 +100,7 @@ nav {
 				text-decoration: none;
 				transition: color 0.2s linear;
 				&:hover {
-					opacity: 0.5;
+					opacity: 0.85;
 				}
 			}
 		}
