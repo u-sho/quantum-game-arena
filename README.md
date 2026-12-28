@@ -10,8 +10,7 @@ powered by [`SvelteKit`](https://svelte.dev/docs/kit);
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) `^24.15.0` (see `package.json`)
-- npm `^11.12.1`
+The `devEngines` section of [package.json](./package.json) lists the required [Node.js](https://nodejs.org/) and npm versions for local development.
 
 ## Developing
 

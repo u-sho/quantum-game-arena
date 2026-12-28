@@ -1,5 +1,3 @@
-<!-- @migration-task Error while migrating Svelte code: can't migrate `let state = game.state;` to `$state` because there's a variable named state.
-     Rename the variable and try again or migrate by hand. -->
 <!--
 	QuantumTicTacToe is made by Rohan Pandit in 2017 and changed by Shouhei Uechi in 2021.
 	  Copyright (C) 2021  Shouhei Uechi
@@ -21,43 +19,36 @@
 	along with QuantumTicTacToe.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <script lang="ts">
-import type { MaxLengthArray } from '$lib/types/generics';
-import { getRandomInt } from '$lib/utils/getRandomInt';
-import { getOrdinal } from '$lib/utils/getNumeral';
-import { sleep } from '$lib/utils/sleep';
+import type { MaxLengthArray } from '#lib/types/generics.ts';
+import { getRandomInt } from '#lib/utils/getRandomInt.ts';
+import { getOrdinal } from '#lib/utils/getNumeral.ts';
+import { sleep } from '#lib/utils/sleep.ts';
 
 import GameBoard from './GameBoard.svelte';
 import GameInfo from './GameInfo.svelte';
 import GameFooter from './GameFooter.svelte';
-import type { MarkType, SquareType, StateType } from './QuantumTTT.type';
-import Game from './QuantumTTT';
-import { messages } from '$lib/games/constants';
+import type { MarkType, SquareType } from './QuantumTTT.type';
+import Game, { getCollapseChoices } from './QuantumTTT';
+import { messages } from '#lib/games/constants.ts';
 
 let game = new Game();
 let gameCount = 1;
 
-let state = game.state;
-let message = state.status;
+let gameState = $state.raw({ ...game.state });
+let message = $state(game.state.status);
 
-$: choices =
-	state.collapseSquare !== null && state.cycleMarks !== null
-		? ((
-				state.qSquares[state.collapseSquare] as Exclude<StateType['qSquares'][SquareType], []>
-			).filter((choice) =>
-				(state.cycleMarks as Exclude<StateType['cycleMarks'], null | []>).includes(choice)
-			) as MaxLengthArray<MarkType, 3> | undefined)
-		: undefined;
+const choices = $derived(getCollapseChoices(gameState));
 
 const handleSquareClick = (i: SquareType): void => {
 	if (game.state.isOver) return;
-	const isPlayerMove = game.whoseTurn() === 'X' && !state.cycleSquares;
+	const isPlayerMove = game.whoseTurn() === 'X' && !gameState.cycleSquares;
 	const isPlayerResolvableCollapse =
-		game.whoseTurn() === 'Y' && state.cycleSquares && state.cycleSquares.length > 0;
+		game.whoseTurn() === 'Y' && gameState.cycleSquares && gameState.cycleSquares.length > 0;
 	if (isPlayerMove || isPlayerResolvableCollapse) {
 		const status = game.handleSquareClick(i);
 
 		if (import.meta.env.DEV) console.table(game.state);
-		state = { ...game.state };
+		gameState = { ...game.state };
 		message = status;
 	} else {
 		message = messages.thinking;
@@ -65,7 +56,7 @@ const handleSquareClick = (i: SquareType): void => {
 	}
 
 	const isAIResolvableCollapse =
-		game.whoseTurn() === 'X' && state.cycleSquares && state.cycleSquares.length > 0;
+		game.whoseTurn() === 'X' && gameState.cycleSquares && gameState.cycleSquares.length > 0;
 	if (isAIResolvableCollapse) {
 		message = messages.thinking;
 		sleep(1200)
@@ -83,20 +74,20 @@ const handleSquareClick = (i: SquareType): void => {
 				aiMove();
 				return;
 			})
-			.catch((err) => {
+			.catch((err: unknown) => {
 				console.error(err);
 			});
 		return;
 	}
 
-	const isAIMove = game.whoseTurn() === 'Y' && !state.cycleSquares;
+	const isAIMove = game.whoseTurn() === 'Y' && !gameState.cycleSquares;
 	if (isAIMove) {
 		message = messages.thinking;
 		sleep(1200)
 			.then(() => {
 				aiMove();
 			})
-			.catch((err) => {
+			.catch((err: unknown) => {
 				console.error(err);
 			});
 	}
@@ -106,24 +97,24 @@ const handleSquareClick = (i: SquareType): void => {
 const aiMove = (): void => {
 	let cSquares: MaxLengthArray<SquareType, 9> = [];
 	for (let i = 0; i < 9; i++) {
-		if (state.cSquares[i as SquareType] !== null) cSquares = [...cSquares, i as SquareType];
+		if (gameState.cSquares[i as SquareType] !== null) cSquares = [...cSquares, i as SquareType];
 	}
 	const aiMove1 = getRandomInt({ min: 0, max: 8, excepts: cSquares }) as SquareType;
 	const aiMove2 = getRandomInt({ min: 0, max: 8, excepts: [...cSquares, aiMove1] }) as SquareType;
 	game.handleSquareClick(aiMove1);
 
 	const status = game.handleSquareClick(aiMove2);
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = status;
 	return;
 };
 
 const aiHandleCollapse = async (): Promise<void> => {
-	if (state.cycleSquares != null) {
-		const randomInt = getRandomInt({ min: 0, max: state.cycleSquares.length - 1 });
-		const aiChoiceSquare = state.cycleSquares[randomInt];
+	if (gameState.cycleSquares != null) {
+		const randomInt = getRandomInt({ min: 0, max: gameState.cycleSquares.length - 1 });
+		const aiChoiceSquare = gameState.cycleSquares[randomInt];
 		game.handleSquareClick(aiChoiceSquare);
-		state = { ...game.state };
+		gameState = { ...game.state };
 	}
 
 	message = messages.thinking;
@@ -131,7 +122,7 @@ const aiHandleCollapse = async (): Promise<void> => {
 	if (choices === undefined) return;
 	const aiChoiceMark = choices[getRandomInt({ min: 0, max: choices.length - 1 })];
 	game.handleCollapse(aiChoiceMark);
-	state = { ...game.state };
+	gameState = { ...game.state };
 
 	message = messages.entanglement.resolved;
 	return;
@@ -143,17 +134,17 @@ const handleCollapse = (mark: MarkType): void => {
 
 	const status = game.handleCollapse(mark);
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = status;
 	return;
 };
 
 const handleNextGameClick = (): void => {
 	game = new Game();
-	game.setState({ scores: { ...state.scores } });
+	game.setState({ scores: { ...gameState.scores } });
 	gameCount += 1;
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = `The ${getOrdinal(gameCount)} game!\n${game.state.status}`;
 	return;
 };
@@ -162,7 +153,7 @@ const handleResetGameClick = (): void => {
 	game = new Game();
 	gameCount = 1;
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = game.state.status;
 	return;
 };
@@ -170,18 +161,18 @@ const handleResetGameClick = (): void => {
 
 <div class="game">
 	<GameBoard
-		cSquares={state.cSquares}
-		qSquares={state.qSquares}
-		cycleSquares={state.cycleSquares}
-		cycleMarks={state.cycleMarks}
-		collapseSquare={state.collapseSquare}
+		cSquares={gameState.cSquares}
+		qSquares={gameState.qSquares}
+		cycleSquares={gameState.cycleSquares}
+		cycleMarks={gameState.cycleMarks}
+		collapseSquare={gameState.collapseSquare}
 		onSquareClick={handleSquareClick}
 	/>
 	<GameInfo
 		{choices}
 		status={message}
-		isGameOver={state.isOver}
-		scores={state.scores}
+		isGameOver={gameState.isOver}
+		scores={gameState.scores}
 		onChoiceClick={handleCollapse}
 		onNextGameClick={handleNextGameClick}
 		onResetGameClick={handleResetGameClick}

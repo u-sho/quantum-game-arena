@@ -6,7 +6,7 @@ This repository is built with Svelte 5 + SvelteKit + TypeScript. Please follow t
 
 - Use Svelte 5 runes in components (`$state`, `$derived`, `$effect`, `$props`). Don't use legacy `$:` reactive statements.
 - Prefer TypeScript in `<script lang="ts">`. No JS blocks.
-- Use `$lib/*` for internal imports. Don't import via `../` or `src/lib/*`.
+- Use `#lib/*` for imports from `src/lib` and include the file extension (e.g. `#lib/games/constants.ts`). Don't import via `../` or `src/lib/*`.
 - Follow component naming rules
   - PascalCase
   - `App` prefix for base components

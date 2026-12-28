@@ -22,6 +22,7 @@
 import QuantumMarks from './GameBoardSquareMarksQuantum.svelte';
 import ClassicalMark from './GameBoardSquareMarkClassical.svelte';
 import type { StateType } from './QuantumTTT.type';
+import type { SquareName } from './squareNames';
 
 type GameBoardSquareProps = {
 	cMark: StateType['cSquares'][0];
@@ -30,7 +31,7 @@ type GameBoardSquareProps = {
 	isHighlighted: boolean;
 	isBeingCollapsed: boolean;
 	onClick: () => void;
-	squareName: `${'upper' | 'middle' | 'lower'} ${'left' | 'center' | 'right'} square`;
+	squareName: SquareName;
 };
 const {
 	cMark,

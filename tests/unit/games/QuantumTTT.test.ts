@@ -1,5 +1,6 @@
-import { describe, test, expect } from 'vitest';
-import QuantumTTT from '$lib/games/quantum-tictactoe/QuantumTTT';
+import { describe, test, expect, expectTypeOf } from 'vitest';
+import QuantumTTT, { getCollapseChoices } from '#lib/games/quantum-tictactoe/QuantumTTT.ts';
+import type { MarkType } from '#lib/games/quantum-tictactoe/QuantumTTT.type.ts';
 
 describe('QuantumTTT', () => {
 	const game = new QuantumTTT();
@@ -127,8 +128,14 @@ describe('QuantumTTT', () => {
 	});
 
 	test('resolve cyclic entanglement', () => {
+		expect(getCollapseChoices(game.state)).toBeUndefined();
 		expect(game.handleSquareClick(0)).toMatch('確定させるマークを選んでください');
+		// Y1 shares square 0 with X1 and X3, but is outside the cycle.
+		const choices = getCollapseChoices(game.state);
+		expectTypeOf(choices).toEqualTypeOf<[MarkType, MarkType] | undefined>();
+		expect(choices).toEqual(['X1', 'X3']);
 		expect(game.handleCollapse('X1')).toMatch('プレイヤーYのターンです');
+		expect(getCollapseChoices(game.state)).toBeUndefined();
 
 		// X1 | X2 | Y1
 		// -- | X3 | --
@@ -200,6 +207,7 @@ describe('QuantumTTT', () => {
 	test('resolve cyclic entanglement 2', () => {
 		expect(game.handleSquareClick(4)).toMatch('関係しているマスを選択してください');
 		expect(game.handleSquareClick(5)).toMatch('確定させるマークを選んでください');
+		expect(getCollapseChoices(game.state)).toEqual(['Y3', 'X4']);
 		expect(game.handleSquareClick(4)).toMatch('関係しているマスを選択してください');
 		expect(game.handleCollapse('Y3')).toMatch('Xの勝利');
 

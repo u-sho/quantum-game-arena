@@ -19,7 +19,7 @@
  * along with QuantumTicTacToe.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { ConstArray, MaxLengthArray, RequiredAtLeastOne } from '$lib/types/generics';
+import type { ConstArray, MaxLengthArray, RequiredAtLeastOne } from '#lib/types/generics.ts';
 import type {
 	MarkType,
 	PlayerType,
@@ -30,7 +30,7 @@ import type {
 	TurnNumType
 } from './QuantumTTT.type';
 import Graph from './Graph';
-import { messages } from '$lib/games/constants';
+import { messages } from '#lib/games/constants.ts';
 
 export default class QuantumTTT {
 	protected _g: Graph;
@@ -224,7 +224,21 @@ export default class QuantumTTT {
 	}
 }
 
-// pure functions to help with game logic in index.js
+export type CollapseChoices = [MarkType, MarkType];
+
+export function getCollapseChoices({
+	collapseSquare,
+	cycleMarks,
+	qSquares
+}: Readonly<StateType>): CollapseChoices | undefined {
+	if (collapseSquare === null || !cycleMarks?.length) return undefined;
+
+	// Only squares on the current cycle can be selected. Exactly two cycle edges
+	// meet at each such square, even if it also has marks outside the cycle.
+	const [first, second] = qSquares[collapseSquare].filter((mark) => cycleMarks.includes(mark));
+	return [first, second];
+}
+
 type LineType = ConstArray<SquareType, 3>;
 type WinnerType = [TurnNumType, PlayerType, LineType];
 type WinnersType = WinnerType[];
@@ -244,9 +258,7 @@ function _calculateWinners(squares: Readonly<ConstArray<MarkType | null, 9>>): W
 	for (const line of lines) {
 		const [s1, s2, s3] = [squares[line[0]], squares[line[1]], squares[line[2]]];
 		if (s1 && s2 && s3 && s1[0] === s2[0] && s1[0] === s3[0]) {
-			const subscripts = ([s1[1], s2[1], s3[1]] as ConstArray<`${TurnNumType}`, 3>).map((v) =>
-				parseInt(v, 10)
-			) as ConstArray<TurnNumType, 3>;
+			const subscripts = [s1[1], s2[1], s3[1]].map((v) => parseInt(v, 10));
 			winners.push([Math.max(...subscripts) as TurnNumType, s1[0] as PlayerType, line]);
 		}
 	}

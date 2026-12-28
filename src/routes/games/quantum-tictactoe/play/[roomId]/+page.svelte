@@ -1,6 +1,6 @@
 <script lang="ts">
-// import OnlineApp from '$lib/games/quantum-tictactoe/OnlineApp.svelte';
-import OnlineApp from '$lib/games/quantum-tictactoe/OfflineApp.svelte';
+// import OnlineApp from '#lib/games/quantum-tictactoe/OnlineApp.svelte';
+import OnlineApp from '#lib/games/quantum-tictactoe/OfflineApp.svelte';
 </script>
 
 <svelte:head>

@@ -21,6 +21,7 @@
 <script lang="ts">
 import GameBoardSquare from './GameBoardSquare.svelte';
 import type { SquareType, StateType } from './QuantumTTT.type';
+import { rowNames, columnNames } from './squareNames';
 
 type Props = {
 	cSquares: StateType['cSquares'];
@@ -34,42 +35,23 @@ type Props = {
 
 const { cSquares, qSquares, cycleSquares, cycleMarks, collapseSquare, onSquareClick }: Props =
 	$props();
-
-const rows = [0, 1, 2] as const;
-const columns = [0, 1, 2] as const;
-
-const onClick = (row: 0 | 1 | 2, column: 0 | 1 | 2) => (): void => {
-	onSquareClick((row * 3 + column) as SquareType);
-};
-
-const isHighlighted = $derived(
-	(row: 0 | 1 | 2, column: 0 | 1 | 2): boolean =>
-		!!cycleSquares?.length && cycleSquares.includes((row * 3 + column) as SquareType)
-);
-
-const currentSquareName = (
-	row: 0 | 1 | 2,
-	column: 0 | 1 | 2
-): `${'upper' | 'middle' | 'lower'} ${'left' | 'center' | 'right'} square` => {
-	const verticalPosition = row === 0 ? 'upper' : row === 1 ? 'middle' : 'lower';
-	const horizontalPosition = column === 0 ? 'left' : column === 1 ? 'center' : 'right';
-	return `${verticalPosition} ${horizontalPosition} square`;
-};
 </script>
 
 <div class="game-board">
-	{#each rows as row (row)}
+	{#each rowNames as row, rowIndex (row)}
 		<div class="game-board--row">
-			{#each columns as column (column)}
-				{@const squareIndex = (row * 3 + column) as SquareType}
+			{#each columnNames as column, columnIndex (column)}
+				{const squareIndex = $derived((rowIndex * columnNames.length + columnIndex) as SquareType)}
 				<GameBoardSquare
 					cMark={cSquares[squareIndex]}
 					qMarks={qSquares[squareIndex]}
 					{cycleMarks}
-					isHighlighted={isHighlighted(row, column)}
+					isHighlighted={!!cycleSquares?.length && cycleSquares.includes(squareIndex)}
 					isBeingCollapsed={collapseSquare === squareIndex}
-					onClick={onClick(row, column)}
-					squareName={currentSquareName(row, column)}
+					onClick={(): void => {
+						onSquareClick(squareIndex);
+					}}
+					squareName={`${row} ${column} square`}
 				/>
 			{/each}
 		</div>
