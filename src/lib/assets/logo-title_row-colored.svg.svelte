@@ -8,7 +8,7 @@ const { style }: { style?: string } = $props();
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	viewBox="0 0 940 230.13"
 	{style}
-	fill="#1d2088"
+	fill="var(--logo-text, #1d2088)"
 >
 	<defs>
 		<linearGradient
@@ -20,12 +20,12 @@ const { style }: { style?: string } = $props();
 			gradientTransform="translate(2.13 -0.69) rotate(0.14)"
 			gradientUnits="userSpaceOnUse"
 		>
-			<stop offset="0" stop-color="#71a9d5" />
-			<stop offset="0.06" stop-color="#68a5d3" />
-			<stop offset="0.17" stop-color="#4e9bce" />
-			<stop offset="0.3" stop-color="#258bc5" />
-			<stop offset="0.34" stop-color="#1785c2" />
-			<stop offset="1" stop-color="#1d2088" />
+			<stop offset="0" stop-color="var(--logo-stop-1, #71a9d5)" />
+			<stop offset="0.06" stop-color="var(--logo-stop-2, #68a5d3)" />
+			<stop offset="0.17" stop-color="var(--logo-stop-3, #4e9bce)" />
+			<stop offset="0.3" stop-color="var(--logo-stop-4, #258bc5)" />
+			<stop offset="0.34" stop-color="var(--logo-stop-5, #1785c2)" />
+			<stop offset="1" stop-color="var(--logo-stop-6, #1d2088)" />
 		</linearGradient>
 	</defs>
 	<g transform="translate(-30 -384.94)">
@@ -85,3 +85,27 @@ const { style }: { style?: string } = $props();
 		/>
 	</g>
 </svg>
+
+<style>
+@media (prefers-color-scheme: dark) {
+	:global(html:not([data-theme='light'])) svg {
+		--logo-text: var(--theme-light-color);
+		--logo-stop-1: #c2ebff;
+		--logo-stop-2: #b7e7ff;
+		--logo-stop-3: #98dcff;
+		--logo-stop-4: #72ceff;
+		--logo-stop-5: #65c9ff;
+		--logo-stop-6: #628cf0;
+	}
+}
+
+:global(html[data-theme='dark']) svg {
+	--logo-text: var(--theme-light-color);
+	--logo-stop-1: #c2ebff;
+	--logo-stop-2: #b7e7ff;
+	--logo-stop-3: #98dcff;
+	--logo-stop-4: #72ceff;
+	--logo-stop-5: #65c9ff;
+	--logo-stop-6: #628cf0;
+}
+</style>
