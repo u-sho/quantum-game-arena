@@ -1,5 +1,5 @@
 <script lang="ts">
-import OfflineApp from '$lib/games/quantum-tictactoe/OfflineApp.svelte';
+import OfflineApp from '#lib/games/quantum-tictactoe/OfflineApp.svelte';
 </script>
 
 <svelte:head>

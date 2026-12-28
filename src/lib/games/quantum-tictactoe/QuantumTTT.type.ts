@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with QuantumTicTacToe.  If not, see <https://www.gnu.org/licenses/>.
  */
-import type { ConstArray, MaxLengthArray } from '$lib/types/generics';
+import type { ConstArray, MaxLengthArray } from '#lib/types/generics.ts';
 
 /**
  * The game board has 9 squares numbered like

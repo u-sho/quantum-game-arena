@@ -1,8 +1,8 @@
 <script lang="ts">
 import { resolve } from '$app/paths';
-import AppFooter from '$lib/AppFooter.svelte';
+import AppFooter from '#lib/AppFooter.svelte';
 
-let footerHeight: number;
+let footerHeight = $state<number>();
 </script>
 
 <svelte:head>
@@ -12,21 +12,21 @@ let footerHeight: number;
 	<meta property="og:title" content="Quantum Tic-Tac-Toe - Quantum Game Arena" />
 </svelte:head>
 
-<main style:padding-bottom="{footerHeight}px">
+<main style:padding-bottom={footerHeight === undefined ? undefined : `${footerHeight}px`}>
 	<h1>Quantum Tic-Tac-Toe</h1>
 	<ul>
 		<li>
-			<a href={resolve('/games/quantum-tictactoe/tutorial')} type="text/html;charset=utf-8"
-				>チュートリアル</a
-			>
+			<a href={resolve('games/quantum-tictactoe/tutorial')} type="text/html;charset=utf-8">
+				チュートリアル
+			</a>
 		</li>
 		<li>
-			<a href={resolve('/games/quantum-tictactoe/play/ai')} type="application/ecmascript">AI対局</a>
+			<a href={resolve('games/quantum-tictactoe/play/ai')} type="application/ecmascript">AI対局</a>
 		</li>
 		<li>
-			<a href={resolve('/games/quantum-tictactoe/play/human')} type="application/ecmascript"
-				>オフライン対局</a
-			>
+			<a href={resolve('games/quantum-tictactoe/play/human')} type="application/ecmascript">
+				オフライン対局
+			</a>
 		</li>
 		<li class="coming-soon"><span>オンライン対局</span></li>
 	</ul>

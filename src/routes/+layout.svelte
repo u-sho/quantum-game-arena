@@ -1,15 +1,15 @@
 <script lang="ts">
-import AppHeader from '$lib/AppHeader.svelte';
+import AppHeader from '#lib/AppHeader.svelte';
 import './global.css';
 
-import { dev } from '$app/environment';
-import { inject } from '@vercel/analytics';
-import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
+import { VERCEL_ENV } from '$app/env/public';
+import { injectAnalytics } from '@vercel/analytics/sveltekit-next';
+import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 import type { Snippet } from 'svelte';
 
 const { children }: { children: Snippet } = $props();
 
-inject({ mode: dev ? 'development' : 'production' });
+injectAnalytics({ mode: VERCEL_ENV === 'production' ? 'production' : 'development' });
 injectSpeedInsights();
 </script>
 

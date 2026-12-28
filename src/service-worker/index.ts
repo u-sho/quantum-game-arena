@@ -1,21 +1,22 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="WebWorker" />
+import { self } from '$app/service-worker';
 
-import { build, files, version } from '$service-worker';
-
-declare const self: ServiceWorkerGlobalScope;
+import { version } from '$app/env';
+import { immutable, assets } from '$app/manifest';
+import { asset } from '$app/paths';
+import { hasNoStoreDirective } from './hasNoStoreDirective.ts';
 
 const ASSETS = `cache${version}`;
-const OFFLINE_URL = '/offline.html';
-const cached = [...build, ...files];
+const OFFLINE_URL = asset('offline.html');
+const cached = [
+	...immutable.map(({ path }) => new URL(path, self.location.href).pathname),
+	...assets.map(({ path }) => asset(path))
+];
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(
 		caches
 			.open(ASSETS)
-			.then(async (cache) => cache.addAll([...cached, OFFLINE_URL]))
+			.then(async (cache) => cache.addAll(cached))
 			.then(() => {
 				void self.skipWaiting();
 			})
@@ -64,7 +65,7 @@ self.addEventListener('fetch', (event) => {
 			if (!(response instanceof Response)) {
 				throw new Error('invalid response from fetch');
 			}
-			if (response.status === 200) {
+			if (response.status === 200 && !hasNoStoreDirective(response.headers.get('cache-control'))) {
 				void cache.put(event.request, response.clone());
 			}
 			return response;

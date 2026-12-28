@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import IconSun from '$lib/assets/icon-sun.svg.svelte';
-import IconMoon from '$lib/assets/icon-moon.svg.svelte';
-import IconAuto from '$lib/assets/icon-auto.svg.svelte';
+import IconSun from '#lib/assets/icon-sun.svg.svelte';
+import IconMoon from '#lib/assets/icon-moon.svg.svelte';
+import IconAuto from '#lib/assets/icon-auto.svg.svelte';
 
 type Theme = 'light' | 'dark' | 'auto';
 

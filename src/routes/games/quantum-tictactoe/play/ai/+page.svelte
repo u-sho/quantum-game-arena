@@ -1,5 +1,5 @@
 <script lang="ts">
-import AiApp from '$lib/games/quantum-tictactoe/AiApp.svelte';
+import AiApp from '#lib/games/quantum-tictactoe/AiApp.svelte';
 </script>
 
 <svelte:head>

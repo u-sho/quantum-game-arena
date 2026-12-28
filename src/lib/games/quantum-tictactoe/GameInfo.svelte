@@ -19,13 +19,12 @@
 	along with QuantumTicTacToe.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <script lang="ts">
-import type { MaxLengthArray } from '$lib/types/generics';
-
+import type { CollapseChoices } from './QuantumTTT';
 import type { MarkType } from './QuantumTTT.type';
 
 type GameInfoProps = {
 	// Contains marks in selected square if collapse ongoing
-	choices: MaxLengthArray<MarkType, 3> | undefined;
+	choices: CollapseChoices | undefined;
 	// Passes selected choice of mark up to Game.handleCollapse
 	onChoiceClick: (choice: MarkType) => void;
 	// Conveys player information about the state of the game

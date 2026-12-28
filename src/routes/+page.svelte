@@ -1,23 +1,28 @@
 <script lang="ts">
-import AppFooter from '$lib/AppFooter.svelte';
+import AppFooter from '#lib/AppFooter.svelte';
 
-import LogoTitleRowWhite from '$lib/assets/logo-title_row-white.svg.svelte';
-import heroImage from '$lib/assets/hero.webp';
-import goGameImage from '$lib/assets/gogame.webp';
-import shogiImage from '$lib/assets/shogi.webp';
-import tictactoeImage from '$lib/assets/tic-tac-toe.webp';
+import LogoTitleRowWhite from '#lib/assets/logo-title_row-white.svg.svelte';
+import heroImage from '#lib/assets/hero.webp';
+import goGameImage from '#lib/assets/gogame.webp';
+import shogiImage from '#lib/assets/shogi.webp';
+import tictactoeImage from '#lib/assets/tic-tac-toe.webp';
 
 import { resolve } from '$app/paths';
-import { scrollRef, scrollTo } from 'svelte-scrolling';
-import type { ScrollToOptions } from 'svelte-scrolling/dist/types/options';
+import { fromAction, type Attachment } from 'svelte/attachments';
+import { scrollTo, type ScrollToOptions } from 'svelte-scrolling';
 
-let footerHeight: number;
+let footerHeight = $state<number>();
+let aboutScrollMarginTop = $state(0);
 
-const scrollToAbout = {
+const measureAboutScrollMargin: Attachment = (section) => {
+	aboutScrollMarginTop = Number.parseFloat(getComputedStyle(section).scrollMarginTop);
+};
+
+const scrollToAbout = fromAction(scrollTo, (): ScrollToOptions => ({
 	ref: 'about',
-	offset: 0,
+	offset: -aboutScrollMarginTop,
 	duration: 1500
-} satisfies ScrollToOptions;
+}));
 </script>
 
 <svelte:head>
@@ -27,19 +32,20 @@ const scrollToAbout = {
 	<meta property="og:title" content="Quantum Game Arena" />
 </svelte:head>
 
-<article style:padding-bottom="{footerHeight}px">
+<article style:padding-bottom={footerHeight === undefined ? undefined : `${footerHeight}px`}>
 	<header class="hero" id="top">
 		<img src={heroImage} alt="" />
 		<LogoTitleRowWhite
 			style="width: 100%; max-width: var(--contents-width-text); margin: 0 10px 20vh; z-index: 1;"
 		/>
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve https://github.com/sveltejs/kit/pull/14756 -->
-		<a data-sveltekit-noscroll href="/#about" use:scrollTo={scrollToAbout}>
+		<!-- eslint-disable svelte/no-navigation-without-resolve https://github.com/sveltejs/kit/pull/14756 -->
+		<a data-sveltekit-reset="false" href="/#about" {@attach scrollToAbout}>
 			<span>Start!</span>
 		</a>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</header>
 
-	<section id="about" use:scrollRef={'about'}>
+	<section id="about" {@attach measureAboutScrollMargin}>
 		<h1 class="section-title">About</h1>
 		<p>
 			Quantum Game Arena
@@ -70,7 +76,7 @@ const scrollToAbout = {
 		<nav>
 			<ul class="game-list">
 				<li>
-					<a href={resolve('/games/quantum-tictactoe')} type="text/html">
+					<a href={resolve('games/quantum-tictactoe')} type="text/html">
 						<img src={tictactoeImage} alt="tic-tac-toe" width="130px" height="130px" />
 						<span>量子三目並べ</span>
 					</a>
@@ -92,7 +98,7 @@ const scrollToAbout = {
 	</section>
 	<section id="play">
 		<h1 class="play--title">さあ量子の世界へ...</h1>
-		<a href={resolve('/games/quantum-tictactoe')} class="play--button">
+		<a href={resolve('games/quantum-tictactoe')} class="play--button">
 			<span>Play</span>
 		</a>
 	</section>
