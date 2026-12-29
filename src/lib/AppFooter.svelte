@@ -35,6 +35,8 @@ let { h = $bindable() }: { h: number | undefined } = $props();
 	<p class="copyright">
 		&copy; 2021-{new Date().getFullYear()}
 		<a rel="author" href="https://github.com/u-sho">Shouhei Uechi</a> & Takuma Nishimura.
+		<br />
+		<a href={resolve('/licenses')} rel="license">Licenses & Source Code</a>
 	</p>
 </footer>
 
@@ -111,8 +113,12 @@ p.copyright {
 	font-size: 0.75rem;
 	line-height: 1.5;
 	text-align: center;
-}
-a[rel='author'] {
-	color: inherit;
+	& a {
+		color: inherit;
+		&[rel='license'] {
+			text-decoration: underline;
+			font-style: italic;
+		}
+	}
 }
 </style>

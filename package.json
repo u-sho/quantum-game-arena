@@ -8,7 +8,7 @@
 	],
 	"private": true,
 	"icon": "static/favicon.ico",
-	"license": "MIT",
+	"license": "SEE LICENSE IN LICENSING.md",
 	"repository": {
 		"url": "git+https://github.com/u-sho/quantum-game-arena.git",
 		"type": "git"
