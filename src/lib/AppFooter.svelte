@@ -17,6 +17,7 @@ let { h = $bindable() }: { h: number | undefined } = $props();
 		</a>
 	</div>
 	<div class="footer__links">
+		<a href={resolve('/licenses')} rel="license">ライセンスとソースコード</a>
 		<a
 			href="https://twitter.com/QGameArena"
 			class="twitter-button"
@@ -92,6 +93,7 @@ footer {
 	justify-content: center;
 	align-items: center;
 	& a {
+		color: inherit;
 		margin: 0 0.5rem;
 	}
 }

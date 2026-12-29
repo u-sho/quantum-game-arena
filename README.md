@@ -8,6 +8,13 @@ You can enjoy the complexity of the quantum games.
 
 powered by [`SvelteKit`](https://svelte.dev/docs/kit);
 
+## License
+
+The original project code is available under the [MIT License](./LICENSE).
+The QuantumTicTacToe adaptation and the combined application are distributed under the
+[GNU General Public License, version 3](./src/lib/games/quantum-tictactoe/LICENSE).
+See [Licensing](./LICENSING.md) for the scope of each license and third-party notices.
+
 ## Prerequisites
 
 The `devEngines` section of [package.json](./package.json) lists the required [Node.js](https://nodejs.org/) and npm versions for local development.
@@ -27,9 +34,9 @@ npm run dev -- --open
 
 ## Deployment
 
-This app is a fully static, pre-rendered site deployed on [Vercel](https://vercel.com) using [`@sveltejs/adapter-vercel`](https://svelte.dev/docs/kit/adapter-vercel).
+This app is deployed on [Vercel](https://vercel.com) using [`@sveltejs/adapter-vercel`](https://svelte.dev/docs/kit/adapter-vercel).
 
-- All pages are pre-rendered at build time (`export const prerender = true`).
+- Pages are pre-rendered by default, including `/licenses`. The dynamic room route opts out.
 - There are no server-side API routes or backend services.
 - Vercel configuration is managed in [`vercel.json`](./vercel.json).
 
@@ -37,11 +44,21 @@ To deploy your own instance, import the repository in the [Vercel dashboard](htt
 
 ## Building
 
-Before creating a production version of your app, install an [adapter](https://kit.svelte.dev/docs#adapters) for your target environment. Then:
+Download the source archive linked from `/licenses` or check out the commit shown there.
+From the extracted project root, use the Node.js and npm versions in [Prerequisites](#prerequisites).
+The Vercel adapter is already configured.
 
 ```bash
+npm ci
+npx svelte-kit sync
 npm run build
 ```
+
+Local builds can omit the revision. For Vercel Preview and Production, expose the
+[system variables](https://vercel.com/docs/environment-variables/system-environment-variables)
+`VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA`. The latter must identify the exact public source commit.
+Before publishing, verify the archive and build instructions on `/licenses` and the notices in
+`.vercel/output/static/licenses/` for both the client and the service worker.
 
 > You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
 
@@ -88,4 +105,5 @@ npm run test
 1. **Order of words in component names**: component names should start with the highest-level (often most general) words and end with descriptive modifying words.
 1. **Full-word component names**: component names should prefer full words over abbreviations.
 
-The above list is a little bit customized a part of [Vue.js Style Guide](https://vuejs.org/style-guide/)
+Adapted from the [Vue.js Style Guide](https://vuejs.org/style-guide/), copyright (c) 2019 vuejs.
+See the [MIT notice](./static/third-party-notices.txt).

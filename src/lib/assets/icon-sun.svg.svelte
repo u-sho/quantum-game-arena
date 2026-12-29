@@ -2,6 +2,7 @@
 const { style }: { style?: string } = $props();
 </script>
 
+<!-- Feather sun (MIT). See static/third-party-notices.txt. -->
 <svg
 	xmlns="http://www.w3.org/2000/svg"
 	viewBox="0 0 24 24"

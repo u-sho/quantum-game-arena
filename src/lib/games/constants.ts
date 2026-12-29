@@ -1,3 +1,10 @@
+/**
+ * SPDX-License-Identifier: GPL-3.0-only
+ * QuantumTicTacToe messages extracted from QuantumTTT.ts on 2026-08-02.
+ * Copyright (C) 2017 Rohan Pandit
+ * Copyright (C) 2021 Shouhei Uechi and Takuma Nishimura (Japanese translation)
+ * See quantum-tictactoe/LICENSE for terms and warranty disclaimer.
+ */
 export const messages = {
 	thinking: '相手は考えています...',
 	secondMove:

@@ -20,6 +20,11 @@ const VITEST_COVERAGE_IGNORE_PATTERNS = [
 ] satisfies typeof configDefaults.coverage.exclude;
 
 export default defineConfig({
+	// SvelteKit writes both builds to the client output directory.
+	environments: {
+		client: { build: { license: { fileName: 'licenses/client.txt' } } },
+		serviceWorker: { build: { license: { fileName: 'licenses/service-worker.txt' } } }
+	},
 	plugins: [
 		sveltekit({
 			adapter: adapter(),

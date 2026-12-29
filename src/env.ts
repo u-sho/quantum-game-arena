@@ -5,6 +5,18 @@ type VercelEnvironment = (typeof VERCEL_ENVIRONMENTS)[number];
 
 export const variables = defineEnvVars({
 	// eslint-disable-next-line @typescript-eslint/naming-convention -- Must match Vercel's environment variable.
+	VERCEL_GIT_COMMIT_SHA: {
+		public: true,
+		static: true,
+		schema: (value): string | undefined => {
+			if (value === undefined) return undefined;
+			if (!/^[0-9a-f]{40}$/i.test(value)) {
+				throw new Error('VERCEL_GIT_COMMIT_SHA must be a full Git commit SHA.');
+			}
+			return value;
+		}
+	},
+	// eslint-disable-next-line @typescript-eslint/naming-convention -- Must match Vercel's environment variable.
 	VERCEL_ENV: {
 		public: true,
 		static: true,
