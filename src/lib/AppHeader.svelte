@@ -1,8 +1,8 @@
 <script lang="ts">
 import { resolve } from '$app/paths';
-import TitleLogo from '$lib/assets/logo-title_row-colored.svg.svelte';
-import ButtonThemeToggle from '$lib/ButtonThemeToggle.svelte';
-import ButtonInstallPWA from '$lib/ButtonInstallPWA.svelte';
+import TitleLogo from '#lib/assets/logo-title_row-colored.svg.svelte';
+import ButtonThemeToggle from '#lib/ButtonThemeToggle.svelte';
+import ButtonInstallPWA from '#lib/ButtonInstallPWA.svelte';
 </script>
 
 <header>
@@ -16,7 +16,7 @@ import ButtonInstallPWA from '$lib/ButtonInstallPWA.svelte';
 	<nav>
 		<ul>
 			<!-- <li><a href="/#about">About</a></li> -->
-			<li><a href={resolve('/games/quantum-tictactoe')}>Game</a></li>
+			<li><a href={resolve('games/quantum-tictactoe')}>Game</a></li>
 			<li>
 				<ButtonInstallPWA />
 			</li>
@@ -92,7 +92,7 @@ nav {
 				height: 100%;
 				align-items: center;
 				padding: 0 1em;
-				color: var(--theme-color);
+				color: var(--header-control-color, var(--theme-color));
 				font-weight: bold;
 				font-size: 16px;
 				text-transform: uppercase;
@@ -100,7 +100,7 @@ nav {
 				text-decoration: none;
 				transition: color 0.2s linear;
 				&:hover {
-					opacity: 0.5;
+					opacity: 0.85;
 				}
 			}
 		}

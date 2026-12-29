@@ -6,7 +6,7 @@ import prettierConfig from 'eslint-config-prettier';
 import globals from 'globals';
 import { defineConfig } from 'eslint/config';
 
-const isProduction = () => process.env.NODE_ENV === 'production';
+const isProduction = () => process.env['NODE_ENV'] === 'production';
 
 /** @type {import('eslint').Linter.Config['ignores']} */
 const ignores = [
@@ -43,7 +43,7 @@ const defaultConfig = defineConfig({
 		parserOptions: {
 			sourceType: 'module',
 			ecmaVersion: 'latest',
-			project: './tsconfig.eslint.json',
+			project: ['./tsconfig.eslint.json', './src/service-worker/tsconfig.json'],
 			tsconfigRootDir: import.meta.dirname,
 			extraFileExtensions: ['.svelte']
 		},
@@ -65,7 +65,7 @@ const defaultConfig = defineConfig({
 
 		'no-restricted-imports': [
 			'error',
-			{ patterns: [{ group: ['../*', 'src/lib/*'], message: 'use `$lib/*` instead' }] }
+			{ patterns: [{ group: ['../*', 'src/lib/*'], message: 'use `#lib/*` instead' }] }
 		],
 
 		'@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
@@ -182,15 +182,12 @@ const svelteConfig = defineConfig({
 		'svelte/no-inline-styles': 'off',
 		'svelte/no-unused-class-name': 'warn',
 		'svelte/no-useless-mustaches': 'warn',
-		'svelte/no-restricted-html-elements': 'off',
 		'svelte/require-optimized-style-attribute': 'warn',
 		'svelte/sort-attributes': 'off',
 		'svelte/experimental-require-slot-types': 'off',
 		'svelte/experimental-require-strict-events': 'off',
 		'no-trailing-spaces': 'off',
-		'svelte/no-trailing-spaces': ['warn', { skipBlankLines: false, ignoreComments: false }],
-		// ↓deprecated rules
-		'svelte/no-navigation-without-base': 'off'
+		'svelte/no-trailing-spaces': ['warn', { skipBlankLines: false, ignoreComments: false }]
 	}
 });
 

@@ -1,5 +1,3 @@
-<!-- @migration-task Error while migrating Svelte code: can't migrate `let state = game.state;` to `$state` because there's a variable named state.
-     Rename the variable and try again or migrate by hand. -->
 <!--
 	QuantumTicTacToe is made by Rohan Pandit in 2017 and changed by Shouhei Uechi in 2021.
 	  Copyright (C) 2021  Shouhei Uechi
@@ -21,33 +19,27 @@
 	along with QuantumTicTacToe.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <script lang="ts">
-import type { MaxLengthArray } from '$lib/types/generics';
-import { getOrdinal } from '$lib/utils/getNumeral';
+import { getOrdinal } from '#lib/utils/getNumeral.ts';
 
 import GameBoard from './GameBoard.svelte';
 import GameInfo from './GameInfo.svelte';
 import GameFooter from './GameFooter.svelte';
 import type { MarkType, SquareType } from './QuantumTTT.type';
-import Game from './QuantumTTT';
+import Game, { getCollapseChoices } from './QuantumTTT';
 
 let game = new Game();
 let gameCount = 1;
 
-let state = game.state;
-let message = state.status;
+let gameState = $state.raw({ ...game.state });
+let message = $state(game.state.status);
 
-$: choices =
-	state.collapseSquare !== null && state.cycleMarks !== null
-		? ((state.qSquares[state.collapseSquare] as Exclude<MaxLengthArray<MarkType, 9>, []>).filter(
-				(choice) => (state.cycleMarks as Exclude<typeof state.cycleMarks, []>).includes(choice)
-			) as MaxLengthArray<MarkType, 3> | undefined)
-		: undefined;
+const choices = $derived(getCollapseChoices(gameState));
 
 const handleSquareClick = (i: SquareType): void => {
 	const status = game.handleSquareClick(i);
 	if (import.meta.env.DEV) console.table(game.state);
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = status;
 	return;
 };
@@ -55,17 +47,17 @@ const handleSquareClick = (i: SquareType): void => {
 const handleCollapse = (mark: MarkType): void => {
 	const status = game.handleCollapse(mark);
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = status;
 	return;
 };
 
 const handleNextGameClick = (): void => {
 	game = new Game();
-	game.setState({ scores: { ...state.scores } });
+	game.setState({ scores: { ...gameState.scores } });
 	gameCount += 1;
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = `The ${getOrdinal(gameCount)} game!\n${game.state.status}`;
 	return;
 };
@@ -74,7 +66,7 @@ const handleResetGameClick = (): void => {
 	game = new Game();
 	gameCount = 1;
 
-	state = { ...game.state };
+	gameState = { ...game.state };
 	message = game.state.status;
 	return;
 };
@@ -82,18 +74,18 @@ const handleResetGameClick = (): void => {
 
 <div class="game">
 	<GameBoard
-		cSquares={state.cSquares}
-		qSquares={state.qSquares}
-		cycleSquares={state.cycleSquares}
-		cycleMarks={state.cycleMarks}
-		collapseSquare={state.collapseSquare}
+		cSquares={gameState.cSquares}
+		qSquares={gameState.qSquares}
+		cycleSquares={gameState.cycleSquares}
+		cycleMarks={gameState.cycleMarks}
+		collapseSquare={gameState.collapseSquare}
 		onSquareClick={handleSquareClick}
 	/>
 	<GameInfo
 		{choices}
 		status={message}
-		isGameOver={state.isOver}
-		scores={state.scores}
+		isGameOver={gameState.isOver}
+		scores={gameState.scores}
 		onChoiceClick={handleCollapse}
 		onNextGameClick={handleNextGameClick}
 		onResetGameClick={handleResetGameClick}

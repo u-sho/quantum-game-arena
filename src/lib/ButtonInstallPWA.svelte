@@ -55,14 +55,14 @@ async function _install(): Promise<void> {
 	background: none;
 	border: none;
 	cursor: pointer;
-	color: var(--theme-color);
+	color: var(--header-control-color, var(--theme-color));
 	font-weight: bold;
 	font-size: 16px;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
 	transition: color 0.2s linear;
 	&:hover {
-		opacity: 0.5;
+		opacity: 0.85;
 	}
 }
 </style>

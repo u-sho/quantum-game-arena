@@ -1,5 +1,5 @@
 import { assertType, expectTypeOf, describe, test } from 'vitest';
-import type { RequiredAtLeastOne } from '$lib/types/generics';
+import type { RequiredAtLeastOne } from '#lib/types/generics.ts';
 
 type BaseOptions = {
 	foo: number;

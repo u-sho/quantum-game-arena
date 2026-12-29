@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import IconSun from '$lib/assets/icon-sun.svg.svelte';
-import IconMoon from '$lib/assets/icon-moon.svg.svelte';
-import IconAuto from '$lib/assets/icon-auto.svg.svelte';
+import IconSun from '#lib/assets/icon-sun.svg.svelte';
+import IconMoon from '#lib/assets/icon-moon.svg.svelte';
+import IconAuto from '#lib/assets/icon-auto.svg.svelte';
 
 type Theme = 'light' | 'dark' | 'auto';
 
@@ -84,11 +84,11 @@ const toggleTheme = (): void => {
 	padding: 0 1em;
 	background: none;
 	border: none;
-	color: var(--theme-color);
+	color: var(--header-control-color, var(--theme-color));
 	cursor: pointer;
 	transition: opacity 0.2s linear;
 	&:hover {
-		opacity: 0.7;
+		opacity: 0.85;
 	}
 }
 </style>
