@@ -16,11 +16,11 @@ let footerHeight = $state<number>();
 </script>
 
 <svelte:head>
-	<title>ライセンスとソースコード - Quantum Game Arena</title>
+	<title>Licenses & Source Code - Quantum Game Arena</title>
 </svelte:head>
 
 <main style:padding-bottom={footerHeight === undefined ? undefined : `${footerHeight}px`}>
-	<h1>ライセンスとソースコード</h1>
+	<h1>Licenses & Source Code</h1>
 	<p>
 		量子三目並べを含む Quantum Game Arena は、GNU General Public License
 		第3版（GPL-3.0-only）で配布しています。

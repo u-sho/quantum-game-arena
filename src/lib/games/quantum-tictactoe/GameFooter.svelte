@@ -25,14 +25,9 @@ import { resolve } from '$app/paths';
 <div class="game-footer">
 	<p>
 		<small>
-			<a rel="license" href={resolve('/licenses')}>
-				GNU General Public License v3.0 全文・ソースコード・ビルド手順
-			</a>
-			<br />
-			本プログラムは無保証です。GPL 第3版の条件に従って改変・再配布できます。
+			<a rel="license" href={resolve('/licenses')}>GNU GPL v3.0・ソースコード</a>
 		</small>
-	</p>
-	<p>
+		<br />
 		<small>
 			<a href="https://github.com/rohanp/QuantumTicTacToe">原作 QuantumTicTacToe</a>
 			&copy; 2017 Rohan Pandit
@@ -45,17 +40,22 @@ import { resolve } from '$app/paths';
 
 <style>
 .game-footer {
-	box-sizing: border-box;
-	padding: 0 1rem;
-	line-height: 1.6;
 	width: 100%;
 	margin-top: 50px;
 	text-align: center;
 	background-color: var(--footer-bg-color);
 	color: white;
+	& p {
+		line-height: 1.2;
+		margin-block: 0.5lh;
+		margin-inline: 1rem;
+	}
 	& a {
 		color: white;
 		text-decoration-line: underline;
+		&[rel='license'] {
+			font-style: italic;
+		}
 	}
 }
 </style>
