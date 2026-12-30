@@ -7,7 +7,6 @@
 		"games"
 	],
 	"private": true,
-	"icon": "static/favicon.ico",
 	"license": "SEE LICENSE IN LICENSING.md",
 	"repository": {
 		"url": "git+https://github.com/u-sho/quantum-game-arena.git",
@@ -26,34 +25,30 @@
 			"name": "Takuma Nishimura"
 		}
 	],
+	"workspaces": [
+		"apps/*"
+	],
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
+		"sync": "npm run sync --workspaces",
+		"dev": "npm run dev --workspace @qgame/arena --",
+		"build": "npm run build --workspaces",
+		"preview": "npm run preview --workspace @qgame/arena --",
 		"check": "run-p typecheck:*",
-		"typecheck:worker": "tsc --noEmit -p src/service-worker",
-		"typecheck:svelte": "svelte-check",
-		"typecheck:vitest": "vitest --typecheck",
+		"typecheck:worker": "npm run typecheck:worker --workspaces",
+		"typecheck:svelte": "npm run typecheck:svelte --workspaces",
+		"typecheck:vitest": "npm run typecheck:vitest --workspaces",
 		"ci": "run-p format:dry lint:dry typecheck:svelte typecheck:worker vitest:all",
-		"test": "vitest",
+		"test": "npm run test --workspaces --",
 		"vitest:all": "run-s typecheck:vitest test",
 		"format:dry": "oxfmt --check",
 		"lint:dry": "eslint .",
 		"format": "oxfmt",
 		"lint": "eslint --fix ."
 	},
-	"dependencies": {
-		"@vercel/analytics": "2.1.0-canary.6",
-		"@vercel/speed-insights": "^2.1.1"
-	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-vercel": "^7.0.5",
-		"@sveltejs/kit": "^3.7.0",
-		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
 		"@typescript/lib-dom": "npm:@types/web@^0.0.369",
-		"@vitest/coverage-v8": "^5.1.2",
 		"better-typescript-lib": "^2.12.0",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
@@ -62,16 +57,9 @@
 		"globals": "^17.15.1",
 		"npm-run-all2": "^9.1.0",
 		"oxfmt": "^0.84.0",
-		"svelte": "^5.63.0",
-		"svelte-check": "^4.8.2",
-		"svelte-scrolling": "1.6.0",
-		"tslib": "^2.9.1",
-		"type-fest": "^6.0.3",
 		"typescript": "^6.0.0",
 		"typescript-eslint": "^8.77.0",
 		"typescript-eslint-language-service": "^5.0.5",
-		"vite": "^8.4.6",
-		"vitest": "^5.1.2",
 		"vscode-emmet-helper": "npm:@vscode/emmet-helper@^2.11.0"
 	},
 	"engines": {
@@ -88,8 +76,5 @@
 			"version": ">=11.12.1"
 		}
 	},
-	"type": "module",
-	"imports": {
-		"#lib/*": "./src/lib/*"
-	}
+	"type": "module"
 }

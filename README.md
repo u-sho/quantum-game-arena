@@ -12,7 +12,7 @@ powered by [`SvelteKit`](https://svelte.dev/docs/kit);
 
 The original project code is available under the [MIT License](./LICENSE).
 The QuantumTicTacToe adaptation and the combined application are distributed under the
-[GNU General Public License, version 3](./src/lib/games/quantum-tictactoe/LICENSE).
+[GNU General Public License, version 3](./apps/arena/src/lib/games/quantum-tictactoe/LICENSE).
 See [Licensing](./LICENSING.md) for the scope of each license and third-party notices.
 
 ## Prerequisites
@@ -21,11 +21,12 @@ The `devEngines` section of [package.json](./package.json) lists the required [N
 
 ## Developing
 
-Once you've cloned the repository, install dependencies and start a development server:
+The [Arena workspace](./apps/arena) contains the portal and Quantum Tic-Tac-Toe.
+Run the following commands from the repository root. All workspaces use the root `package-lock.json`.
 
 ```bash
-npm install
-
+npm ci
+npm run sync
 npm run dev
 
 # or start the server and open the app in a new browser tab
@@ -38,9 +39,13 @@ This app is deployed on [Vercel](https://vercel.com) using [`@sveltejs/adapter-v
 
 - Pages are pre-rendered by default, including `/licenses`. The dynamic room route opts out.
 - There are no server-side API routes or backend services.
-- Vercel configuration is managed in [`vercel.json`](./vercel.json).
+- Vercel configuration is managed in [`apps/arena/vercel.json`](./apps/arena/vercel.json).
 
-To deploy your own instance, import the repository in the [Vercel dashboard](https://vercel.com/new) and it will be deployed automatically on every push to the default branch.
+In the [Vercel dashboard](https://vercel.com/new), set the project's
+[Root Directory](https://vercel.com/docs/monorepos) to `apps/arena`.
+Keep [access to files outside the Root Directory](https://vercel.com/docs/monorepos/monorepo-faq)
+enabled for the root lockfile, TypeScript configuration and MIT license.
+Use the repository root for deployments of revisions that predate the workspace migration.
 
 ## Building
 
@@ -50,7 +55,7 @@ The Vercel adapter is already configured.
 
 ```bash
 npm ci
-npx svelte-kit sync
+npm run sync
 npm run build
 ```
 
@@ -58,7 +63,7 @@ Local builds can omit the revision. For Vercel Preview and Production, expose th
 [system variables](https://vercel.com/docs/environment-variables/system-environment-variables)
 `VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA`. The latter must identify the exact public source commit.
 Before publishing, verify the archive and build instructions on `/licenses` and the notices in
-`.vercel/output/static/licenses/` for both the client and the service worker.
+`apps/arena/.vercel/output/static/licenses/` for both the client and the service worker.
 
 > You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
 
@@ -106,4 +111,4 @@ npm run test
 1. **Full-word component names**: component names should prefer full words over abbreviations.
 
 Adapted from the [Vue.js Style Guide](https://vuejs.org/style-guide/), copyright (c) 2019 vuejs.
-See the [MIT notice](./static/third-party-notices.txt).
+See the [MIT notice](./apps/arena/static/third-party-notices.txt).

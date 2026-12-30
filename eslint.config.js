@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import eslintJs from '@eslint/js';
 import { createNodeResolver, importX } from 'eslint-plugin-import-x';
 import tsEslint from 'typescript-eslint';
@@ -11,14 +12,13 @@ const isProduction = () => process.env['NODE_ENV'] === 'production';
 
 /** @type {import('eslint').Linter.Config['ignores']} */
 const ignores = [
-	'.svelte-kit/',
-	'.vercel/', // adapter-vercel output dir
-	'.vercel_build_output/', // old output dir
-	'static/',
-	'build/',
-	'coverage/', // vitest coverage
-	'node_modules/',
-	'vite.config.ts.timestamp*' // vite temp file
+	'**/.svelte-kit/',
+	'**/.vercel/', // adapter-vercel output dir
+	'**/.vercel_build_output/', // old output dir
+	'**/static/',
+	'**/build/',
+	'**/coverage/', // vitest coverage
+	'**/vite.config.ts.timestamp*' // vite temp file
 ];
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -44,7 +44,11 @@ const defaultConfig = defineConfig({
 		parserOptions: {
 			sourceType: 'module',
 			ecmaVersion: 'latest',
-			project: ['./tsconfig.eslint.json', './src/service-worker/tsconfig.json'],
+			project: [
+				'./tsconfig.eslint.json',
+				'./apps/*/tsconfig.json',
+				'./apps/*/src/service-worker/tsconfig.json'
+			],
 			tsconfigRootDir: import.meta.dirname,
 			extraFileExtensions: ['.svelte']
 		},
@@ -167,6 +171,7 @@ const defaultConfig = defineConfig({
 	}
 });
 
+const arenaRoot = resolve(import.meta.dirname, 'apps/arena');
 const gameLib = 'src/lib/games/quantum-tictactoe';
 const gameConstants = 'src/lib/games/constants.ts';
 const gameFiles = [`${gameLib}/**`, `${gameConstants}*`, 'src/routes/games/quantum-tictactoe/**'];
@@ -185,21 +190,26 @@ const gameLogicZone = {
 };
 
 const dependencyConfig = defineConfig({
+	basePath: arenaRoot,
 	files: ['src/**'],
 	plugins: { 'import-x': importX },
 	settings: {
 		'import-x/resolver-next': [
-			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: [import.meta.dirname] })
+			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: [arenaRoot] })
 		]
 	},
 	extends: [
 		{
 			ignores: gameFiles,
-			rules: { 'import-x/no-restricted-paths': ['error', { zones: [portalZone] }] }
+			rules: {
+				'import-x/no-restricted-paths': ['error', { basePath: arenaRoot, zones: [portalZone] }]
+			}
 		},
 		{
 			files: [`${gameLib}/**/*.{js,ts}`, gameConstants],
-			rules: { 'import-x/no-restricted-paths': ['error', { zones: [gameLogicZone] }] }
+			rules: {
+				'import-x/no-restricted-paths': ['error', { basePath: arenaRoot, zones: [gameLogicZone] }]
+			}
 		}
 	]
 });

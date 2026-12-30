@@ -4,7 +4,8 @@ import { VERCEL_ENV, VERCEL_GIT_COMMIT_SHA } from '$app/env/public';
 import { asset, resolve } from '$app/paths';
 import AppFooter from '#lib/AppFooter.svelte';
 import GplText from '#lib/games/quantum-tictactoe/LICENSE?raw';
-import MitText from '/LICENSE?raw';
+// eslint-disable-next-line no-restricted-imports -- Use the single MIT license at the repository root.
+import MitText from '../../../../../LICENSE?raw';
 
 // Fail prerendering instead of directing recipients to an unrelated revision.
 if ((VERCEL_ENV === 'production' || VERCEL_ENV === 'preview') && !VERCEL_GIT_COMMIT_SHA) {
@@ -54,7 +55,7 @@ let footerHeight = $state<number>();
 	<p>展開先で package.json 指定の Node.js と npm を使い、次の順で実行します。</p>
 	<pre>
 npm ci
-npx svelte-kit sync
+npm run sync
 npm run build</pre>
 
 	<h2>量子三目並べ</h2>
