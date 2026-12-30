@@ -1,4 +1,5 @@
 import eslintJs from '@eslint/js';
+import { createNodeResolver, importX } from 'eslint-plugin-import-x';
 import tsEslint from 'typescript-eslint';
 import sveltePlugin from 'eslint-plugin-svelte';
 import svelteParser from 'svelte-eslint-parser';
@@ -166,6 +167,43 @@ const defaultConfig = defineConfig({
 	}
 });
 
+const gameLib = 'src/lib/games/quantum-tictactoe';
+const gameConstants = 'src/lib/games/constants.ts';
+const gameFiles = [`${gameLib}/**`, `${gameConstants}*`, 'src/routes/games/quantum-tictactoe/**'];
+
+const portalZone = {
+	target: 'src',
+	from: gameFiles,
+	// The combined app displays the game's GPL text on /licenses.
+	except: [`${gameLib}/LICENSE[?]raw`],
+	message: 'Keep Quantum Tic-Tac-Toe dependencies inside the game.'
+};
+const gameLogicZone = {
+	target: 'src',
+	from: ['src/lib/**/*.svelte*', 'src/routes/**'],
+	message: 'Game logic must not import UI components or routes.'
+};
+
+const dependencyConfig = defineConfig({
+	files: ['src/**'],
+	plugins: { 'import-x': importX },
+	settings: {
+		'import-x/resolver-next': [
+			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: [import.meta.dirname] })
+		]
+	},
+	extends: [
+		{
+			ignores: gameFiles,
+			rules: { 'import-x/no-restricted-paths': ['error', { zones: [portalZone] }] }
+		},
+		{
+			files: [`${gameLib}/**/*.{js,ts}`, gameConstants],
+			rules: { 'import-x/no-restricted-paths': ['error', { zones: [gameLogicZone] }] }
+		}
+	]
+});
+
 const svelteConfig = defineConfig({
 	files: ['**/*.svelte'],
 	extends: [...sveltePlugin.configs.recommended, ...sveltePlugin.configs.prettier],
@@ -208,6 +246,7 @@ const anyConfigConfig = {
 
 export default [
 	...defaultConfig,
+	...dependencyConfig,
 	...svelteConfig,
 	svelteSvgConfig,
 	anyConfigConfig,
