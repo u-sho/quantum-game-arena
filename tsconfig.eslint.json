@@ -7,5 +7,5 @@
 		"skipLibCheck": true,
 		"types": ["node"]
 	},
-	"files": ["eslint.config.js"]
+	"files": ["eslint.config.js", "apps/vite.config.ts"]
 }

@@ -89,7 +89,7 @@ footer {
 	@media (max-width: 480px) {
 		margin-left: 0.5rem;
 		line-height: 1.2;
-		font-size: 1.75rem;
+		font-size: min(1.75rem, 7.5vw);
 	}
 }
 

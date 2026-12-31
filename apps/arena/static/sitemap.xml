@@ -1,36 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
-	<url>
-		<loc>https://qgame.app</loc>
-		<lastmod>2023-12-22</lastmod>
-		<changefreq>yearly</changefreq>
-		<priority>0.8</priority>
-	</url>
-
-	<url>
-		<loc>https://qgame.app/games/quantum-tictactoe</loc>
-		<lastmod>2024-05-04</lastmod>
-		<changefreq>yearly</changefreq>
-		<priority>0.8</priority>
-	</url>
-
-	<url>
-		<loc>https://qgame.app/games/quantum-tictactoe/tutorial</loc>
-		<lastmod>2025-08-11</lastmod>
-		<changefreq>yearly</changefreq>
-	</url>
-
-	<url>
-		<loc>https://qgame.app/games/quantum-tictactoe/play/ai</loc>
-		<lastmod>2024-05-04</lastmod>
-		<changefreq>yearly</changefreq>
-		<priority>1.0</priority>
-	</url>
-
-	<url>
-		<loc>https://qgame.app/games/quantum-tictactoe/play/human</loc>
-		<lastmod>2023-12-22</lastmod>
-		<changefreq>yearly</changefreq>
-		<priority>0.8</priority>
-	</url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>https://qgame.app/</loc></url>
+	<url><loc>https://qgame.app/licenses</loc></url>
 </urlset>

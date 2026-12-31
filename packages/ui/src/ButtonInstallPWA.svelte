@@ -43,6 +43,19 @@ async function _install(): Promise<void> {
 {#if installPrompt && !isInstalled}
 	<button class="install-button" onclick={_install} type="button" aria-label="アプリをインストール">
 		<span>インストール</span>
+		<svg
+			aria-hidden="true"
+			width="20"
+			height="20"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" />
+		</svg>
 	</button>
 {/if}
 
@@ -63,6 +76,21 @@ async function _install(): Promise<void> {
 	transition: color 0.2s linear;
 	&:hover {
 		opacity: 0.85;
+	}
+}
+
+.install-button svg {
+	display: none;
+}
+@media (max-width: 580px) {
+	.install-button {
+		padding: 0 12px;
+		& span {
+			display: none;
+		}
+		& svg {
+			display: block;
+		}
 	}
 }
 </style>

@@ -15,5 +15,6 @@ The [upstream license](https://github.com/rohanp/QuantumTicTacToe/blob/96a61a092
 - 2024-05-04 — Added AI play.
 - 2026-08-02 — Extracted game messages into [constants.ts](../constants.ts).
 - 2026-12-29 — Migrated to SvelteKit 3 and clarified the license and source notices.
+- 2026-12-31 — Moved the game into its own application with independent routes and source notices.
 
 See the [project licensing guide](../../../../../../LICENSING.md) for the scope of the MIT and GPL grants and the [build instructions](../../../../../../README.md#building) for the complete application.

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { parseVercelCommitSha, parseVercelEnvironment } from './env.ts';
+import {
+	appOrigin,
+	parsePreviewOrigin,
+	parseVercelCommitSha,
+	parseVercelEnvironment
+} from './env.ts';
 
 describe('VERCEL_GIT_COMMIT_SHA', () => {
 	it('allows an unset revision for local builds', () => {
@@ -23,5 +28,36 @@ describe('VERCEL_ENV', () => {
 
 	it.each(['', 'Production', 'staging'])('rejects %j', (input) => {
 		expect(() => parseVercelEnvironment(input)).toThrow('VERCEL_ENV');
+	});
+});
+
+describe('cross-app links', () => {
+	it.each(['development', undefined] as const)(
+		'links the two local servers in %j',
+		(environment) => {
+			expect(appOrigin('arena', environment, undefined)).toBe('http://localhost:3000');
+			expect(appOrigin('tictactoe', environment, undefined)).toBe('http://localhost:3001');
+		}
+	);
+	it('uses only the configured counterpart on Preview', () => {
+		const preview = parsePreviewOrigin('https://game-branch.vercel.app');
+		expect(appOrigin('tictactoe', 'preview', preview)).toBe(preview);
+		expect(() => appOrigin('arena', 'preview', undefined)).toThrow('ARENA_PREVIEW_ORIGIN');
+	});
+	it('always uses the public domains in production', () => {
+		expect(appOrigin('tictactoe', 'production', undefined)).toBe('https://tictactoe.qgame.app');
+		expect(appOrigin('arena', 'production', 'https://arena-branch.vercel.app')).toBe(
+			'https://qgame.app'
+		);
+	});
+	it.each([
+		'',
+		'http://test.vercel.app',
+		'https://qgame.app',
+		'https://example.org',
+		'https://a.vercel.app/redirect',
+		'https://test.vercel.app@example.org'
+	])('rejects %j as a Preview origin', (value) => {
+		expect(() => parsePreviewOrigin(value)).toThrow('Preview');
 	});
 });

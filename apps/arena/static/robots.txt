@@ -1,5 +1,4 @@
 User-agent: *
-Allow: /games/quantum-tictactoe/
-Disallow: /games/quantum-tictactoe/play/online/*
+Allow: /
 
 Sitemap: https://qgame.app/sitemap.xml

@@ -7,7 +7,7 @@ import goGameImage from '#lib/assets/gogame.webp';
 import shogiImage from '#lib/assets/shogi.webp';
 import tictactoeImage from '#lib/assets/tic-tac-toe.webp';
 
-import { resolve } from '$app/paths';
+import { TICTACTOE_ORIGIN } from '#lib/links.ts';
 import { fromAction, type Attachment } from 'svelte/attachments';
 import { scrollTo, type ScrollToOptions } from 'svelte-scrolling';
 
@@ -76,7 +76,7 @@ const scrollToAbout = fromAction(scrollTo, (): ScrollToOptions => ({
 		<nav>
 			<ul class="game-list">
 				<li>
-					<a href={resolve('games/quantum-tictactoe')} type="text/html">
+					<a href={TICTACTOE_ORIGIN} rel="external" type="text/html">
 						<img src={tictactoeImage} alt="tic-tac-toe" width="130px" height="130px" />
 						<span>量子三目並べ</span>
 					</a>
@@ -98,7 +98,7 @@ const scrollToAbout = fromAction(scrollTo, (): ScrollToOptions => ({
 	</section>
 	<section id="play">
 		<h1 class="play--title">さあ量子の世界へ...</h1>
-		<a href={resolve('games/quantum-tictactoe')} class="play--button">
+		<a href={TICTACTOE_ORIGIN} rel="external" class="play--button">
 			<span>Play</span>
 		</a>
 	</section>

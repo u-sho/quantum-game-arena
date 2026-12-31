@@ -1,3 +1,4 @@
+import { legacyGamePath } from '#lib/legacyGame.ts';
 import { self } from '$app/service-worker';
 
 import { version } from '$app/env';
@@ -40,17 +41,15 @@ self.addEventListener('fetch', (event) => {
 
 	const url = new URL(event.request.url);
 
-	// don't try to handle e.g. data: URIs
-	if (!url.protocol.startsWith('http')) return;
-
-	// ignore dev server requests
-	if (url.hostname === self.location.hostname && url.port !== self.location.port) return;
+	if (url.origin !== self.location.origin) return;
+	// Allow the browser to follow the migration redirect without caching the game.
+	if (legacyGamePath(url.pathname)) return;
 
 	async function respond(): Promise<Response> {
 		const cache = await caches.open(ASSETS);
 
 		// always serve static files and bundler-generated assets from cache
-		if (url.host === self.location.host && cached.includes(url.pathname)) {
+		if (cached.includes(url.pathname)) {
 			const response = await cache.match(event.request);
 			if (response) return response;
 		}
@@ -65,7 +64,11 @@ self.addEventListener('fetch', (event) => {
 			if (!(response instanceof Response)) {
 				throw new Error('invalid response from fetch');
 			}
-			if (response.status === 200 && !hasNoStoreDirective(response.headers.get('cache-control'))) {
+			if (
+				response.status === 200 &&
+				!response.redirected &&
+				!hasNoStoreDirective(response.headers.get('cache-control'))
+			) {
 				void cache.put(event.request, response.clone());
 			}
 			return response;

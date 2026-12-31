@@ -14,6 +14,12 @@ type AppHeaderProps = {
 };
 
 const { homeHref, navHref, navLabel, theme, onThemeChange, children }: AppHeaderProps = $props();
+
+$effect(() => {
+	const root = document.documentElement;
+	if (theme === 'auto') root.removeAttribute('data-theme');
+	else root.setAttribute('data-theme', theme);
+});
 </script>
 
 <header>
@@ -47,6 +53,9 @@ header {
 	border-bottom: 4px solid var(--theme-color);
 	z-index: 100;
 
+	& hgroup {
+		min-width: 0;
+	}
 	& hgroup,
 	& hgroup a {
 		box-sizing: border-box;
@@ -91,6 +100,10 @@ nav {
 				height: 100%;
 				align-items: center;
 				padding: 0 1em;
+				@media (max-width: 420px) {
+					padding: 0 0.5em;
+					font-size: 14px;
+				}
 				color: var(--header-control-color, var(--theme-color));
 				font-weight: bold;
 				font-size: 16px;

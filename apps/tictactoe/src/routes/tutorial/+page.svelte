@@ -16,9 +16,9 @@ let footerHeight = $state<number>();
 </script>
 
 <svelte:head>
-	<link rel="canonical" href="https://qgame.app/games/quantum-tictactoe/tutorial" />
+	<link rel="canonical" href="https://tictactoe.qgame.app/tutorial" />
 	<title>Tutorial - Quantum Tic-Tac-Toe - Quantum Game Arena</title>
-	<meta property="og:url" content="https://qgame.app/games/quantum-tictactoe/tutorial" />
+	<meta property="og:url" content="https://tictactoe.qgame.app/tutorial" />
 	<meta property="og:title" content="Quantum TTT Tutorial - Quantum Game Arena" />
 </svelte:head>
 
@@ -118,7 +118,7 @@ let footerHeight = $state<number>();
 			Quantum Tic-Tac-Toeトップ画面に戻ってさっそく遊んでみましょう！
 		</p>
 
-		<a href={resolve('games/quantum-tictactoe')} class="play--button">
+		<a href={resolve('/')} class="play--button">
 			<span>Let's Play!</span>
 		</a>
 	</section>

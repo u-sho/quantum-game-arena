@@ -6,9 +6,9 @@ let footerHeight = $state<number>();
 </script>
 
 <svelte:head>
-	<link rel="canonical" href="https://qgame.app/games/quantum-tictactoe" />
+	<link rel="canonical" href="https://tictactoe.qgame.app" />
 	<title>Quantum Tic-Tac-Toe - Quantum Game Arena</title>
-	<meta property="og:url" content="https://qgame.app/games/quantum-tictactoe" />
+	<meta property="og:url" content="https://tictactoe.qgame.app" />
 	<meta property="og:title" content="Quantum Tic-Tac-Toe - Quantum Game Arena" />
 </svelte:head>
 
@@ -16,17 +16,13 @@ let footerHeight = $state<number>();
 	<h1>Quantum Tic-Tac-Toe</h1>
 	<ul>
 		<li>
-			<a href={resolve('games/quantum-tictactoe/tutorial')} type="text/html;charset=utf-8">
-				チュートリアル
-			</a>
+			<a href={resolve('/tutorial')} type="text/html;charset=utf-8">チュートリアル</a>
 		</li>
 		<li>
-			<a href={resolve('games/quantum-tictactoe/play/ai')} type="application/ecmascript">AI対局</a>
+			<a href={resolve('/play/ai')} type="application/ecmascript">AI対局</a>
 		</li>
 		<li>
-			<a href={resolve('games/quantum-tictactoe/play/human')} type="application/ecmascript">
-				オフライン対局
-			</a>
+			<a href={resolve('/play/human')} type="application/ecmascript">オフライン対局</a>
 		</li>
 		<li class="coming-soon"><span>オンライン対局</span></li>
 	</ul>

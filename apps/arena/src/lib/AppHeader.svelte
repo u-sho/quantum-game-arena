@@ -1,17 +1,21 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 import { resolve } from '$app/paths';
-import { isTheme, type Theme } from '@qgame/shared/theme';
+import { PORTAL_THEME_COOKIE, isTheme, type Theme } from '@qgame/shared/theme';
 import Header from '@qgame/ui/AppHeader.svelte';
+import { TICTACTOE_ORIGIN } from './links.ts';
 import TitleLogo from '#lib/assets/logo-title_row-colored.svg.svelte';
 
 let theme = $state<Theme>('auto');
 
-function _applyTheme(value: Theme): void {
-	theme = value;
-	const root = document.documentElement;
-	if (value === 'auto') root.removeAttribute('data-theme');
-	else root.setAttribute('data-theme', value);
+function _shareTheme(value: Theme): void {
+	// Local ports share cookies. Unrelated Preview hosts do not share a parent domain.
+	const domain = location.hostname === 'qgame.app' ? '; Domain=qgame.app; Secure' : '';
+	try {
+		document.cookie = `${PORTAL_THEME_COOKIE}=${value}; Path=/; Max-Age=31536000; SameSite=Lax${domain}`;
+	} catch (error) {
+		console.error('テーマの共有に失敗しました:', error);
+	}
 }
 
 function _saveTheme(value: Theme): void {
@@ -28,28 +32,29 @@ onMount(() => {
 		savedTheme = localStorage.getItem('theme');
 	} catch (error) {
 		console.error('テーマの読み込みに失敗しました:', error);
-		_applyTheme('auto');
 		return;
 	}
 
-	_applyTheme(isTheme(savedTheme) ? savedTheme : 'auto');
+	theme = isTheme(savedTheme) ? savedTheme : 'auto';
 	if (theme === 'auto') _saveTheme(theme);
+	_shareTheme(theme);
 });
 
 function _changeTheme(value: Theme): void {
-	_applyTheme(value);
+	theme = value;
 	_saveTheme(value);
+	_shareTheme(value);
 }
 </script>
 
 <Header
 	homeHref={resolve('/')}
-	navHref={resolve('games/quantum-tictactoe')}
+	navHref={TICTACTOE_ORIGIN}
 	navLabel="Game"
 	{theme}
 	onThemeChange={_changeTheme}
 >
-	<TitleLogo style="height: 44px; margin: 6px 12px;" />
+	<TitleLogo style="height: 44px; max-width: calc(100% - 24px); margin: 6px 12px;" />
 	<h1>Quantum Game Arena</h1>
 </Header>
 

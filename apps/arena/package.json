@@ -2,7 +2,7 @@
 	"name": "@qgame/arena",
 	"private": true,
 	"icon": "static/favicon.ico",
-	"license": "SEE LICENSE IN ../../LICENSING.md",
+	"license": "MIT",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"
@@ -14,7 +14,6 @@
 		"preview": "vite preview",
 		"typecheck:worker": "tsc --noEmit -p src/service-worker",
 		"typecheck:svelte": "svelte-check",
-		"typecheck:vitest": "vitest --typecheck",
 		"test": "vitest"
 	},
 	"dependencies": {
@@ -32,7 +31,6 @@
 		"svelte-check": "^4.8.2",
 		"svelte-scrolling": "1.6.0",
 		"tslib": "^2.9.1",
-		"type-fest": "^6.0.3",
 		"vite": "^8.4.6",
 		"vitest": "^5.1.2"
 	},

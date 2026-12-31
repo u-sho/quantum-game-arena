@@ -9,7 +9,7 @@ import globals from 'globals';
 import { defineConfig } from 'eslint/config';
 
 const isProduction = () => process.env['NODE_ENV'] === 'production';
-const arenaRoot = resolve(import.meta.dirname, 'apps/arena');
+const appRoots = ['arena', 'tictactoe'].map((app) => resolve(import.meta.dirname, 'apps', app));
 
 /** @type {import('eslint').Linter.Config['ignores']} */
 const ignores = [
@@ -37,7 +37,7 @@ const defaultConfig = defineConfig({
 	plugins: { 'import-x': importX },
 	settings: {
 		'import-x/resolver-next': [
-			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: [arenaRoot] })
+			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: appRoots })
 		]
 	},
 	extends: [
@@ -179,46 +179,48 @@ const defaultConfig = defineConfig({
 	}
 });
 
-const gameLib = 'src/lib/games/quantum-tictactoe';
-const gameConstants = 'src/lib/games/constants.ts';
-const gameFiles = [`${gameLib}/**`, `${gameConstants}*`, 'src/routes/games/quantum-tictactoe/**'];
-
-const portalZone = {
-	target: 'src',
-	from: gameFiles,
-	// The combined app displays the game's GPL text on /licenses.
-	except: [`${gameLib}/LICENSE[?]raw`],
-	message: 'Keep Quantum Tic-Tac-Toe dependencies inside the game.'
-};
-const gameLogicZone = {
-	target: 'src',
-	from: ['src/lib/**/*.svelte*', 'src/routes/**', '../../packages/ui/**'],
-	message: 'Game logic must not import UI components or routes.'
-};
+const appZones = [
+	{
+		target: 'apps/arena',
+		from: 'apps/tictactoe',
+		message: 'Link to the game instead of importing it.'
+	},
+	{
+		target: 'apps/tictactoe',
+		from: 'apps/arena',
+		message: 'Link to Arena instead of importing it.'
+	},
+	{
+		target: [
+			'apps/tictactoe/src/lib/games/**/*.ts',
+			'apps/tictactoe/src/lib/types',
+			'apps/tictactoe/src/lib/utils'
+		],
+		from: ['apps/tictactoe/src/lib/**/*.svelte*', 'apps/tictactoe/src/routes/**', 'packages/ui/**'],
+		message: 'Game logic must not import UI components or routes.'
+	}
+];
 
 const dependencyConfig = defineConfig({
-	basePath: arenaRoot,
-	files: ['src/**'],
-	extends: [
-		{
-			ignores: gameFiles,
-			rules: {
-				'import-x/no-restricted-paths': ['error', { basePath: arenaRoot, zones: [portalZone] }]
-			}
-		},
-		{
-			files: [`${gameLib}/**/*.{js,ts}`, gameConstants],
-			rules: {
-				'import-x/no-restricted-paths': ['error', { basePath: arenaRoot, zones: [gameLogicZone] }]
-			}
-		}
-	]
+	files: ['apps/*/**/*.{js,ts,svelte}'],
+	rules: {
+		'import-x/no-restricted-paths': ['error', { basePath: import.meta.dirname, zones: appZones }]
+	}
 });
 
 const packageImportPatterns = [
 	{
 		// Escape a leading # in gitignore-style patterns.
-		group: ['../*', 'src/lib/*', '\\#lib/*', '$lib/*', '$app/*', '@sveltejs/kit', '@qgame/arena'],
+		group: [
+			'../*',
+			'src/lib/*',
+			'\\#lib/*',
+			'$lib/*',
+			'$app/*',
+			'@sveltejs/kit',
+			'@qgame/arena',
+			'@qgame/tictactoe'
+		],
 		message: 'Keep packages independent of the app and SvelteKit.'
 	}
 ];

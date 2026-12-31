@@ -7,7 +7,7 @@
 - `git status` で変更を把握し、対象ファイルの `git diff` と `git diff --cached` を確認する。既存の変更とステージ状態を保ち、依頼に必要な範囲だけを編集する。
 - 不具合は先に再現し、修正前後の挙動を同じ条件で比較する。
 - 開発用の Node.js と npm の要件は `package.json` の `devEngines`、依存関係の解決バージョンは `package-lock.json`、CI の手順は `.github/workflows/` で確認する。
-- npm コマンドはリポジトリ直下で実行し、ルートの `package-lock.json` を使う。以下の `src/` は `apps/arena/` からの相対パスを示す。
+- npm コマンドはリポジトリ直下で実行し、ルートの `package-lock.json` を使う。以下の `src/` は各アプリ（`apps/arena/`、`apps/tictactoe/`）からの相対パスを示す。アプリ間は URL で接続し、互いのコードを参照しない。
 - アプリから共通パッケージを使うときは `@qgame/ui/AppHeader.svelte` や `@qgame/shared/env` のように公開先を指定する。`packages/ui` は `packages/shared` を参照できる。共通パッケージからアプリを参照しない。`packages/shared` は UI・Svelte・DOM に依存させない。
 
 ## 依存関係の導入・更新と移行

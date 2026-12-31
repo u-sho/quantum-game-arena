@@ -4,7 +4,10 @@
 	"dir": "ltr",
 	"lang": "ja-JP",
 	"description": "Quantum Game Arena は，ゲームを通じて量子力学的世界観を養うことを目的とした量子ゲームの遊び場です．",
-	"categories": ["education", "games"],
+	"categories": [
+		"education",
+		"games"
+	],
 	"scope": "/",
 	"start_url": "/",
 	"shortcuts": [
@@ -12,7 +15,7 @@
 			"name": "Quantum Tic-Tac-Toe - Quantum Game Arena",
 			"short_name": "Quantum Tic-Tac-Toe",
 			"description": "量子三目並べ",
-			"url": "/games/quantum-tic-tac-toe"
+			"url": "/games/quantum-tictactoe"
 		}
 	],
 	"background_color": "#ffffff",
@@ -56,11 +59,6 @@
 			"src": "./screenshot_pixel5_top.webp",
 			"sizes": "1080x2340",
 			"type": "image/webp"
-		},
-		{
-			"src": "./screenshot_pixel5_quantumTTT.png",
-			"sizes": "1081x2340",
-			"type": "image/png"
 		}
 	]
 }
