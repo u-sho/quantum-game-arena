@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hasNoStoreDirective } from './hasNoStoreDirective.ts';
+import { hasNoStoreDirective } from './cache.ts';
 
 test.each([
 	[null, false],

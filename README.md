@@ -22,6 +22,15 @@ The `devEngines` section of [package.json](./package.json) lists the required [N
 ## Developing
 
 The [Arena workspace](./apps/arena) contains the portal and Quantum Tic-Tac-Toe.
+It resolves routes, saves theme preferences and declares its own environment variables.
+It imports two private workspaces directly from source, without a separate package build.
+
+- [`@qgame/ui`](./packages/ui) provides the Svelte header, footer, source links and global styles.
+- [`@qgame/shared`](./packages/shared) provides the `theme`, `env` and `cache` entry points. These functions can run without Svelte or the DOM.
+
+Use package exports such as `@qgame/ui/AppHeader.svelte` and `@qgame/shared/env`.
+UI may import shared code. Neither package may import an app.
+
 Run the following commands from the repository root. All workspaces use the root `package-lock.json`.
 
 ```bash
@@ -44,7 +53,7 @@ This app is deployed on [Vercel](https://vercel.com) using [`@sveltejs/adapter-v
 In the [Vercel dashboard](https://vercel.com/new), set the project's
 [Root Directory](https://vercel.com/docs/monorepos) to `apps/arena`.
 Keep [access to files outside the Root Directory](https://vercel.com/docs/monorepos/monorepo-faq)
-enabled for the root lockfile, TypeScript configuration and MIT license.
+enabled for the shared workspaces, root lockfile, TypeScript configuration and MIT license.
 Use the repository root for deployments of revisions that predate the workspace migration.
 
 ## Building
@@ -87,6 +96,8 @@ npm run lint
 
 ## Typecheck
 
+Check the app, its service worker and both packages from the repository root.
+
 ```sh
 npm run check
 ```
@@ -95,8 +106,8 @@ npm run check
 
 ### Unit Test
 
-We use Vitest to unit test.
-Vitest reports coverage to ./coverage folder.
+The root test command runs the Arena and shared Vitest suites.
+Arena coverage is written to `apps/arena/coverage`.
 
 ```sh
 npm run test

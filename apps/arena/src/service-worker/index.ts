@@ -3,7 +3,7 @@ import { self } from '$app/service-worker';
 import { version } from '$app/env';
 import { immutable, assets } from '$app/manifest';
 import { asset } from '$app/paths';
-import { hasNoStoreDirective } from './hasNoStoreDirective.ts';
+import { hasNoStoreDirective } from '@qgame/shared/cache';
 
 const ASSETS = `cache${version}`;
 const OFFLINE_URL = asset('offline.html');

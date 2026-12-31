@@ -1,6 +1,6 @@
 <script lang="ts">
 import AppHeader from '#lib/AppHeader.svelte';
-import './global.css';
+import '@qgame/ui/global.css';
 
 import { VERCEL_ENV } from '$app/env/public';
 import { injectAnalytics } from '@vercel/analytics/sveltekit-next';

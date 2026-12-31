@@ -26,19 +26,21 @@
 		}
 	],
 	"workspaces": [
-		"apps/*"
+		"apps/*",
+		"packages/*"
 	],
 	"scripts": {
-		"sync": "npm run sync --workspaces",
+		"sync": "npm run sync --workspace apps",
 		"dev": "npm run dev --workspace @qgame/arena --",
-		"build": "npm run build --workspaces",
+		"build": "npm run build --workspace apps",
 		"preview": "npm run preview --workspace @qgame/arena --",
 		"check": "run-p typecheck:*",
-		"typecheck:worker": "npm run typecheck:worker --workspaces",
-		"typecheck:svelte": "npm run typecheck:svelte --workspaces",
-		"typecheck:vitest": "npm run typecheck:vitest --workspaces",
-		"ci": "run-p format:dry lint:dry typecheck:svelte typecheck:worker vitest:all",
-		"test": "npm run test --workspaces --",
+		"typecheck:worker": "npm run typecheck:worker --workspace apps",
+		"typecheck:svelte": "npm run typecheck:svelte --workspace apps",
+		"typecheck:vitest": "npm run typecheck:vitest --workspace apps",
+		"typecheck:packages": "npm run check --workspace packages",
+		"ci": "run-p format:dry lint:dry typecheck:svelte typecheck:worker typecheck:packages vitest:all",
+		"test": "npm run test --workspaces --if-present --",
 		"vitest:all": "run-s typecheck:vitest test",
 		"format:dry": "oxfmt --check",
 		"lint:dry": "eslint .",

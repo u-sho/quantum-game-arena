@@ -2,6 +2,8 @@
 import { dev } from '$app/env';
 import { VERCEL_ENV, VERCEL_GIT_COMMIT_SHA } from '$app/env/public';
 import { asset, resolve } from '$app/paths';
+import SourceLinks from '@qgame/ui/SourceLinks.svelte';
+import { REPOSITORY_URL } from '#lib/links.ts';
 import AppFooter from '#lib/AppFooter.svelte';
 import GplText from '#lib/games/quantum-tictactoe/LICENSE?raw';
 // eslint-disable-next-line no-restricted-imports -- Use the single MIT license at the repository root.
@@ -12,7 +14,6 @@ if ((VERCEL_ENV === 'production' || VERCEL_ENV === 'preview') && !VERCEL_GIT_COM
 	throw new Error('VERCEL_GIT_COMMIT_SHA is required to publish the corresponding source.');
 }
 
-const repository = 'https://github.com/u-sho/quantum-game-arena';
 let footerHeight = $state<number>();
 </script>
 
@@ -33,25 +34,7 @@ let footerHeight = $state<number>();
 	</details>
 
 	<h2>この版のソースコード</h2>
-	{#if VERCEL_GIT_COMMIT_SHA}
-		<p>
-			<a rel="external" href={`${repository}/archive/${VERCEL_GIT_COMMIT_SHA}.zip`}>
-				ソースコードをダウンロード（ZIP）
-			</a>
-			<br />
-			コミット
-			<a rel="external" href={`${repository}/tree/${VERCEL_GIT_COMMIT_SHA}`}>
-				<code>{VERCEL_GIT_COMMIT_SHA}</code>
-			</a>
-		</p>
-		<p>
-			<a rel="external" href={`${repository}/blob/${VERCEL_GIT_COMMIT_SHA}/README.md#building`}>
-				この版のビルド手順
-			</a>
-		</p>
-	{:else}
-		<p>このビルドにはコミット情報がありません。<a href={repository}>開発リポジトリ</a></p>
-	{/if}
+	<SourceLinks repository={REPOSITORY_URL} revision={VERCEL_GIT_COMMIT_SHA} />
 	<p>展開先で package.json 指定の Node.js と npm を使い、次の順で実行します。</p>
 	<pre>
 npm ci
@@ -119,7 +102,7 @@ h2 {
 	margin-top: 2rem;
 	font-size: 1.25rem;
 }
-a,
+main :global(a),
 summary {
 	color: var(--header-control-color);
 	text-decoration: underline;

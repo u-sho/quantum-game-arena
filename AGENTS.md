@@ -8,6 +8,7 @@
 - 不具合は先に再現し、修正前後の挙動を同じ条件で比較する。
 - 開発用の Node.js と npm の要件は `package.json` の `devEngines`、依存関係の解決バージョンは `package-lock.json`、CI の手順は `.github/workflows/` で確認する。
 - npm コマンドはリポジトリ直下で実行し、ルートの `package-lock.json` を使う。以下の `src/` は `apps/arena/` からの相対パスを示す。
+- アプリから共通パッケージを使うときは `@qgame/ui/AppHeader.svelte` や `@qgame/shared/env` のように公開先を指定する。`packages/ui` は `packages/shared` を参照できる。共通パッケージからアプリを参照しない。`packages/shared` は UI・Svelte・DOM に依存させない。
 
 ## 依存関係の導入・更新と移行
 
@@ -27,7 +28,7 @@
 - `src/lib` 配下のファイルは `#lib/games/constants.ts` のように拡張子付きの `#lib/*` で参照する。同じディレクトリ内では `./` も使える。`../` や `src/lib/*` 経由では参照しない。
 - `any` は使わず、扱う値を正確に表す型を使う。型アサーションを外すときも件数や値の制約を維持し、必要に応じて検証や型の絞り込みを行う。
 - 外部入力は境界で検証し、検証済みの値を返す。未設定と不正値は区別する。候補から選ぶ場合は型アサーションを避け、例えば `.find()` で一致した要素を返す。
-- 有限の候補を型と実行時の両方で使う場合は、[src/env.ts](apps/arena/src/env.ts) のように `as const` の配列から `(typeof VALUES)[number]` で型を導出する。検証とエラー表示にも同じ配列を使う。
+- 有限の候補を型と実行時の両方で使う場合は、[packages/shared/src/env.ts](packages/shared/src/env.ts) のように `as const` の配列から `(typeof VALUES)[number]` で型を導出する。検証とエラー表示にも同じ配列を使う。
 
 ## 例外処理
 

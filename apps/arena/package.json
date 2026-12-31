@@ -18,6 +18,8 @@
 		"test": "vitest"
 	},
 	"dependencies": {
+		"@qgame/shared": "*",
+		"@qgame/ui": "*",
 		"@vercel/analytics": "2.1.0-canary.6",
 		"@vercel/speed-insights": "^2.1.1"
 	},
