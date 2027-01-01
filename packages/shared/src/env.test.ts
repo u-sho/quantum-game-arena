@@ -39,25 +39,40 @@ describe('cross-app links', () => {
 			expect(appOrigin('tictactoe', environment, undefined)).toBe('http://localhost:3001');
 		}
 	);
-	it('uses only the configured counterpart on Preview', () => {
-		const preview = parsePreviewOrigin('https://game-branch.vercel.app');
-		expect(appOrigin('tictactoe', 'preview', preview)).toBe(preview);
-		expect(() => appOrigin('arena', 'preview', undefined)).toThrow('ARENA_PREVIEW_ORIGIN');
+	const game = { project: { id: 'prj_game' }, production: { alias: 'tictactoe.qgame.app' } };
+	const other = { project: { id: 'prj_other' }, preview: { branch: 'other.vercel.app' } };
+
+	it('uses the configured project’s branch even when another project is listed first', () => {
+		const projects = JSON.stringify([
+			other,
+			{ ...game, preview: { branch: 'game-branch.vercel.app' } }
+		]);
+		const preview = parsePreviewOrigin(projects, game.project.id);
+		expect(appOrigin('tictactoe', 'preview', preview)).toBe('https://game-branch.vercel.app');
 	});
+	it.each([undefined, JSON.stringify([other]), JSON.stringify([{ ...game, preview: {} }])])(
+		'never falls back to another project or production on Preview with %j',
+		(value) => {
+			const preview = parsePreviewOrigin(value, game.project.id);
+			expect(() => appOrigin('tictactoe', 'preview', preview)).toThrow('VERCEL_RELATED_PROJECTS');
+		}
+	);
 	it('always uses the public domains in production', () => {
-		expect(appOrigin('tictactoe', 'production', undefined)).toBe('https://tictactoe.qgame.app');
+		const preview = parsePreviewOrigin(JSON.stringify([game]), game.project.id);
+		expect(appOrigin('tictactoe', 'production', preview)).toBe('https://tictactoe.qgame.app');
 		expect(appOrigin('arena', 'production', 'https://arena-branch.vercel.app')).toBe(
 			'https://qgame.app'
 		);
 	});
 	it.each([
+		null,
 		'',
-		'http://test.vercel.app',
-		'https://qgame.app',
-		'https://example.org',
-		'https://a.vercel.app/redirect',
-		'https://test.vercel.app@example.org'
-	])('rejects %j as a Preview origin', (value) => {
-		expect(() => parsePreviewOrigin(value)).toThrow('Preview');
+		'https://test.vercel.app',
+		'qgame.app',
+		'a.vercel.app/redirect',
+		'test.vercel.app@example.org'
+	])('rejects %j as a Preview branch hostname', (branch) => {
+		const projects = JSON.stringify([{ ...game, preview: { branch } }]);
+		expect(() => parsePreviewOrigin(projects, game.project.id)).toThrow('Preview');
 	});
 });

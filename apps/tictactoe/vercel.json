@@ -1,4 +1,5 @@
 {
 	"$schema": "http://openapi.vercel.sh/vercel.json",
+	"relatedProjects": ["prj_Vr8Wf2ulML2IxlMuFEYiacv6zioh"],
 	"trailingSlash": false
 }

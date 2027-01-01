@@ -26,13 +26,35 @@ const PRODUCTION_ORIGINS = {
 	tictactoe: 'https://tictactoe.qgame.app'
 };
 
-export function parsePreviewOrigin(value: string | undefined): string | undefined {
+function _isObject(value: unknown): value is object {
+	return typeof value === 'object' && value !== null;
+}
+
+// Only expose the paired project's branch origin to the client, never the full deployment metadata.
+export function parsePreviewOrigin(
+	value: string | undefined,
+	projectId: string
+): string | undefined {
 	if (value === undefined) return undefined;
-	// Only the paired project's configured origin may be used, never a path or user input.
-	if (!/^https:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/u.test(value)) {
-		throw new Error('Expected an HTTPS Preview origin such as https://example.vercel.app.');
+	const projects: unknown = JSON.parse(value);
+	if (!Array.isArray(projects)) throw new Error('VERCEL_RELATED_PROJECTS must be an array.');
+	for (const entry of projects) {
+		if (!_isObject(entry) || !('project' in entry)) continue;
+		const { project } = entry;
+		if (!_isObject(project) || !('id' in project) || project.id !== projectId) continue;
+		if (!('preview' in entry) || !_isObject(entry.preview) || !('branch' in entry.preview)) {
+			return undefined;
+		}
+		const { branch } = entry.preview;
+		if (
+			typeof branch !== 'string' ||
+			!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/u.test(branch)
+		) {
+			throw new Error('Expected a Preview branch hostname such as example.vercel.app.');
+		}
+		return `https://${branch}`;
 	}
-	return value;
+	return undefined;
 }
 
 export function appOrigin(
@@ -43,7 +65,7 @@ export function appOrigin(
 	if (environment === 'production') return PRODUCTION_ORIGINS[app];
 	if (environment === 'preview') {
 		if (!previewOrigin)
-			throw new Error(`${app.toUpperCase()}_PREVIEW_ORIGIN is required on Preview.`);
+			throw new Error(`VERCEL_RELATED_PROJECTS must include a Preview branch for ${app}.`);
 		return previewOrigin;
 	}
 	return `http://localhost:${LOCAL_PORTS[app]}`;

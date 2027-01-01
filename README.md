@@ -58,9 +58,11 @@ Use two [Vercel projects](https://vercel.com/docs/monorepos) with Root Directori
 enabled for the packages, shared Vite and TypeScript configuration, root lockfile and MIT license.
 Both apps use [adapter-vercel](https://svelte.dev/docs/kit/adapter-vercel).
 
-- For Preview, set `TICTACTOE_PREVIEW_ORIGIN` on Arena and `ARENA_PREVIEW_ORIGIN` on the game to
-  the corresponding project's HTTPS branch origin, e.g. `https://game-branch.vercel.app` without a trailing slash.
-  Check that both deployments contain the same change. A missing counterpart fails the Preview build.
+- Connect both projects to the same Git repository. Each app's `vercel.json` lists the other project's
+  ID in [Related Projects](https://vercel.com/docs/monorepos#how-to-link-projects-together-in-a-monorepo).
+  Git Preview builds use the matching `preview.branch` hostname from `VERCEL_RELATED_PROJECTS`
+  and fail if it is missing. No per-branch URL settings are needed. CLI deployments do not supply this variable.
+  Verify both deployments on the branch since a branch alias does not pin a commit.
   Separate `vercel.app` hosts do not share the theme cookie.
 - Production uses the public domains above. Check the published revision and notices on both
   `/licenses` pages. Enable the game domain and verify direct visits before switching the portal.
