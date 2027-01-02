@@ -1,0 +1,40 @@
+{
+	"name": "@qgame/arena",
+	"private": true,
+	"icon": "static/favicon.ico",
+	"license": "MIT",
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"sync": "svelte-kit sync",
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"typecheck:worker": "tsc --noEmit -p src/service-worker",
+		"typecheck:svelte": "svelte-check",
+		"test": "vitest"
+	},
+	"dependencies": {
+		"@qgame/shared": "*",
+		"@qgame/ui": "*",
+		"@vercel/analytics": "2.1.0-canary.6",
+		"@vercel/speed-insights": "^2.1.1"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"svelte-scrolling": "1.6.0",
+		"tslib": "^2.9.1",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	}
+}

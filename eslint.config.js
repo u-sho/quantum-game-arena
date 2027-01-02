@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import eslintJs from '@eslint/js';
 import { createNodeResolver, importX } from 'eslint-plugin-import-x';
 import tsEslint from 'typescript-eslint';
@@ -8,17 +9,17 @@ import globals from 'globals';
 import { defineConfig } from 'eslint/config';
 
 const isProduction = () => process.env['NODE_ENV'] === 'production';
+const appRoots = ['arena', 'tictactoe'].map((app) => resolve(import.meta.dirname, 'apps', app));
 
 /** @type {import('eslint').Linter.Config['ignores']} */
 const ignores = [
-	'.svelte-kit/',
-	'.vercel/', // adapter-vercel output dir
-	'.vercel_build_output/', // old output dir
-	'static/',
-	'build/',
-	'coverage/', // vitest coverage
-	'node_modules/',
-	'vite.config.ts.timestamp*' // vite temp file
+	'**/.svelte-kit/',
+	'**/.vercel/', // adapter-vercel output dir
+	'**/.vercel_build_output/', // old output dir
+	'**/static/',
+	'**/build/',
+	'**/coverage/', // vitest coverage
+	'**/vite.config.ts.timestamp*' // vite temp file
 ];
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -33,6 +34,12 @@ const commonConfig = [
 
 const defaultConfig = defineConfig({
 	files: ['**/*.js', '**/*.ts', '**/*.svelte'],
+	plugins: { 'import-x': importX },
+	settings: {
+		'import-x/resolver-next': [
+			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: appRoots })
+		]
+	},
 	extends: [
 		eslintJs.configs.recommended,
 		...tsEslint.configs.strictTypeChecked,
@@ -44,7 +51,12 @@ const defaultConfig = defineConfig({
 		parserOptions: {
 			sourceType: 'module',
 			ecmaVersion: 'latest',
-			project: ['./tsconfig.eslint.json', './src/service-worker/tsconfig.json'],
+			project: [
+				'./tsconfig.eslint.json',
+				'./packages/*/tsconfig.json',
+				'./apps/*/tsconfig.json',
+				'./apps/*/src/service-worker/tsconfig.json'
+			],
 			tsconfigRootDir: import.meta.dirname,
 			extraFileExtensions: ['.svelte']
 		},
@@ -167,42 +179,88 @@ const defaultConfig = defineConfig({
 	}
 });
 
-const gameLib = 'src/lib/games/quantum-tictactoe';
-const gameConstants = 'src/lib/games/constants.ts';
-const gameFiles = [`${gameLib}/**`, `${gameConstants}*`, 'src/routes/games/quantum-tictactoe/**'];
-
-const portalZone = {
-	target: 'src',
-	from: gameFiles,
-	// The combined app displays the game's GPL text on /licenses.
-	except: [`${gameLib}/LICENSE[?]raw`],
-	message: 'Keep Quantum Tic-Tac-Toe dependencies inside the game.'
-};
-const gameLogicZone = {
-	target: 'src',
-	from: ['src/lib/**/*.svelte*', 'src/routes/**'],
-	message: 'Game logic must not import UI components or routes.'
-};
+const appZones = [
+	{
+		target: 'apps/arena',
+		from: 'apps/tictactoe',
+		message: 'Link to the game instead of importing it.'
+	},
+	{
+		target: 'apps/tictactoe',
+		from: 'apps/arena',
+		message: 'Link to Arena instead of importing it.'
+	},
+	{
+		target: [
+			'apps/tictactoe/src/lib/games/**/*.ts',
+			'apps/tictactoe/src/lib/types',
+			'apps/tictactoe/src/lib/utils'
+		],
+		from: ['apps/tictactoe/src/lib/**/*.svelte*', 'apps/tictactoe/src/routes/**', 'packages/ui/**'],
+		message: 'Game logic must not import UI components or routes.'
+	}
+];
 
 const dependencyConfig = defineConfig({
-	files: ['src/**'],
-	plugins: { 'import-x': importX },
-	settings: {
-		'import-x/resolver-next': [
-			createNodeResolver({ extensions: ['.ts', '.js', '.svelte'], roots: [import.meta.dirname] })
-		]
-	},
-	extends: [
-		{
-			ignores: gameFiles,
-			rules: { 'import-x/no-restricted-paths': ['error', { zones: [portalZone] }] }
-		},
-		{
-			files: [`${gameLib}/**/*.{js,ts}`, gameConstants],
-			rules: { 'import-x/no-restricted-paths': ['error', { zones: [gameLogicZone] }] }
-		}
-	]
+	files: ['apps/*/**/*.{js,ts,svelte}'],
+	rules: {
+		'import-x/no-restricted-paths': ['error', { basePath: import.meta.dirname, zones: appZones }]
+	}
 });
+
+const packageImportPatterns = [
+	{
+		// Escape a leading # in gitignore-style patterns.
+		group: [
+			'../*',
+			'src/lib/*',
+			'\\#lib/*',
+			'$lib/*',
+			'$app/*',
+			'@sveltejs/kit',
+			'@qgame/arena',
+			'@qgame/tictactoe'
+		],
+		message: 'Keep packages independent of the app and SvelteKit.'
+	}
+];
+
+const packageConfig = defineConfig(
+	{
+		files: ['packages/**/*.{js,ts,svelte}'],
+		rules: {
+			'import-x/no-restricted-paths': [
+				'error',
+				{
+					basePath: import.meta.dirname,
+					zones: [
+						{ target: 'packages', from: 'apps', message: 'Packages must not import apps.' },
+						{
+							target: 'packages/shared',
+							from: 'packages/ui',
+							message: 'Keep shared independent of UI.'
+						}
+					]
+				}
+			],
+			'no-restricted-imports': ['error', { patterns: packageImportPatterns }]
+		}
+	},
+	{
+		files: ['packages/shared/**/*.{js,ts}'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						...packageImportPatterns,
+						{ group: ['svelte'], message: 'Keep shared independent of Svelte.' }
+					]
+				}
+			]
+		}
+	}
+);
 
 const svelteConfig = defineConfig({
 	files: ['**/*.svelte'],
@@ -247,7 +305,17 @@ const anyConfigConfig = {
 export default [
 	...defaultConfig,
 	...dependencyConfig,
+	...packageConfig,
 	...svelteConfig,
+	{
+		files: ['packages/ui/**/*.svelte'],
+		rules: {
+			// Apps resolve their own routes before passing URLs to these components.
+			'svelte/no-navigation-without-resolve': 'off',
+			// A single $props() declaration can mix bindable and read-only props.
+			'prefer-const': ['error', { destructuring: 'all' }]
+		}
+	},
 	svelteSvgConfig,
 	anyConfigConfig,
 	...commonConfig
