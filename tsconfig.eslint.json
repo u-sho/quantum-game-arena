@@ -1,4 +1,11 @@
 {
-	"extends": "./tsconfig.json",
-	"files": ["eslint.config.js"]
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"checkJs": true,
+		"module": "NodeNext",
+		"noEmit": true,
+		"skipLibCheck": true,
+		"types": ["node"]
+	},
+	"files": ["eslint.config.js", "apps/vite.config.ts"]
 }

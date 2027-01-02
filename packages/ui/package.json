@@ -1,0 +1,24 @@
+{
+	"name": "@qgame/ui",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./AppHeader.svelte": "./src/AppHeader.svelte",
+		"./AppFooter.svelte": "./src/AppFooter.svelte",
+		"./SourceLinks.svelte": "./src/SourceLinks.svelte",
+		"./global.css": "./src/global.css"
+	},
+	"scripts": {
+		"check": "svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"@qgame/shared": "*"
+	},
+	"peerDependencies": {
+		"svelte": "^5.63.0"
+	},
+	"devDependencies": {
+		"svelte-check": "^4.8.2"
+	}
+}

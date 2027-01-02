@@ -21,4 +21,7 @@ jobs:
         run: npm ci
 
       - name: Lint Check & Test
-        run: npx svelte-kit sync && npm run ci
+        run: npm run sync && npm run ci
+
+      - name: Build
+        run: npm run build
