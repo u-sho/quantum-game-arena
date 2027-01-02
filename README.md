@@ -66,9 +66,10 @@ Both apps use [adapter-vercel](https://svelte.dev/docs/kit/adapter-vercel).
   Separate `vercel.app` hosts do not share the theme cookie.
 - Production uses the public domains above. Check the published revision and notices on both
   `/licenses` pages. Enable the game domain and verify direct visits before switching the portal.
-- The portal temporarily redirects the two legacy menu spellings, tutorial and single-segment
-  play URLs with HTTP 307, preserving queries. Its old game manifest and icons stay available.
-  Keep the previous combined deployment available for rollback during the migration.
+- The portal permanently redirects both legacy menu URLs, the tutorial and single-segment
+  play URLs with HTTP 308, preserving room IDs and query strings. Keep the destination URLs
+  available because clients can cache these redirects. The old game manifest and icons remain
+  available on the portal.
 - Check the game menu, tutorial, `/play/ai`, `/play/human` and a direct reload of `/play/room-42`.
   Room URLs still render offline play. Verify existing PWA launches online and check both caches.
 

@@ -8,5 +8,5 @@ export const trailingSlash = 'ignore';
 export const GET = ({ url }: Pick<RequestEvent, 'url'>): never => {
 	const destination = gameDestination(TICTACTOE_ORIGIN, url);
 	if (!destination) error(404);
-	redirect(307, destination, { external: [TICTACTOE_ORIGIN] });
+	redirect(308, destination, { external: [TICTACTOE_ORIGIN] });
 };
